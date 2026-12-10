@@ -1,73 +1,87 @@
-## **4 Connectors & Pinouts**
+## 4 Connectors and Pinouts {#connectors-and-pinouts}
 
-The user-accessible interfaces are described below by module function. The
-released documentation does not provide controlled contact numbers or a
-mating-connector part number, so the signal order must be checked against the
-connector orientation before producing a harness.
+![UE0139 topology with connector and jumper positions.](../assets/board-topology.png){width=5.40in}
 
-### **4.1 General Pinout** {.section-page}
+### 4.1 I2C J1, J3 and J4
 
-| Connection group | Signals | Function |
-|---|---|---|
-| Direct sensor contacts | `VCC`, `GND`, `SIG` | Module power and direct access to the TEMT6000 analog signal |
-| I2C connection positions | `GND`, `VCC`, `SDA`, `SCL` | Power and digital communication over the common I2C bus |
-| Reserved expansion pads | Reserved | No current application assignment; electrical limits are not specified |
+The top view shows J1 fitted. J3 and J4 are positions on the bottom side.
+The three 1.0 mm, four-pin positions share the same power and I2C signals.
+Use the silkscreen to confirm each orientation. J4 faces the opposite
+direction from J3 in the bottom topology.
 
-The PCB has three physical I2C connection positions. One connector is
-populated by default, and two additional horizontal positions accept optional
-4-pin, 1.00 mm-pitch JST/Qwiic-compatible connectors. All three positions are
-connected to the same I2C bus.
+| Pin | Silkscreen | Schematic net | Connect to |
+|---:|---|---|---|
+| 1 | GND | GND | Host ground |
+| 2 | VCC | VSYS | Compatible regulated supply |
+| 3 | SDA | SDA | Host SDA |
+| 4 | SCL | SCL | Host SCL |
 
-### **4.2 Signal and I2C Connection Guide** {.page-break}
+The board includes pull-ups to VSYS. If additional devices also have pull-ups,
+the effective bus resistance falls. Check rise time and logic-low levels on
+the finished harness, especially at 400 kHz or if using a level translator.
+The PA13/PA14 SWD route shares the SDA/SCL nets with the I2C pin route on the
+schematic. Disconnect or isolate the I2C host for SWD service.
 
-![](../assets/temt6000_sig_i2c.png){width=6.8in}
+### 4.2 J2 raw sensor header
 
-**Figure 4.1 — Direct analog and I2C connection groups.** The direct contacts
-provide `SIG`, `GND`, and `VCC`; the populated I2C connector provides `SCL`,
-`SDA`, `VCC`, and `GND`. Always follow the connector orientation shown on the
-board.
+| Pin | Silkscreen | Schematic net | Function |
+|---:|---|---|---|
+| 1 | SIG | SIGNAL | DRV5055 output. Connect to a high-impedance analog input. |
+| 2 | GND | GND | Ground reference for the measurement. |
+| 3 | VCC | VSYS | Same board rail as the I2C connector. |
 
-### **4.3 Direct Sensor Contacts**
+In the top view with J2 at the top and J1 at the bottom, the raw markings read
+`VCC / GND / SIG` from left to right. That visual ordering is pin 3, pin 2,
+pin 1. The raw contacts are spaced at 2.54 mm.
 
-| Label | Type | Description |
-|---|---|---|
-| `VCC` | Power | Module supply; nominal 3.3 V or 5 V operation |
-| `GND` | Power | Common power and signal reference |
-| `SIG` / `SIGNAL` | Analog | Direct light-dependent sensor signal; current transfer function unspecified |
+### 4.3 ADC bridge and test points
 
-These three contacts are shown at the end opposite the populated I2C
-connector. `SIG` provides direct access to the TEMT6000 analog signal; it is
-not a separate specialized communication port.
+JP1 is the solder bridge printed `I2C` near IC1. For DDP measurements, verify
+continuity of the bridge with power disconnected. J2 connects directly to the
+sensor side of JP1. Opening JP1 leaves the J2 path intact and disconnects the
+sensor from PA2. The connector I2C lines remain wired.
 
-### **4.4 I2C Connection Positions** {.section-page}
+| Reference | Signal or purpose |
+|---|---|
+| TP1 | Reset |
+| TP2, TP3 | SDA and SCL |
+| TP4, TP5, TP6, TP7 | Serial debug connections labeled TX/RX in the schematic |
+| TP8, TP9 | VSYS and GND |
 
-| Signal | Type | Description |
-|---|---|---|
-| `GND` | Power | Common return |
-| `VCC` | Power | I2C peripheral supply; nominal 3.3 V or 5 V |
-| `SDA` | Bidirectional I2C data | Host must tolerate the actual bus pull-up voltage |
-| `SCL` | I2C clock | Supported at 100 kHz to 400 kHz |
+### 4.4 Host wiring
 
-The two optional horizontal I2C connector positions use the same signal set
-and 1.00 mm pitch as the populated connector. Because all three positions are
-physical access points to the same bus, an optional connector may be used for
-an alternate cable orientation or bus continuation. Account for the loading
-and pull-ups of every attached device.
+![UE0139 wiring to a 3.3 V I2C host.](../assets/board-connection.png){width=5.8in}
 
-The I2C connection points share signals with the controller's factory
-programming and debugging interface. These functions are mutually exclusive,
-and there is no separate user-accessible SWD connector.
+Use pin 1 of J2 for a voltmeter or ADC input and pin 2 for its common
+ground. The cable wire colors in an assembly depend on the chosen harness.
+Determine connector pinout from the schematic and board labels.
 
-### **4.5 Auxiliary and Factory Service Functions**
+When the board is powered at J1 and J2 is used for measurement, leave J2 VCC
+disconnected unless you also need to monitor that supply. If you power the
+board through J2 instead, avoid tying together independent supplies on the
+shared VSYS rail.
 
-| Function | Documented role | Qualification status |
-|---|---|---|
-| Reserved expansion pad 1 | Reserved connection | No current application assignment; electrical limits unspecified |
-| Reserved expansion pad 2 | Reserved connection | No current application assignment; electrical limits unspecified |
-| Controller reset | Factory service function | Manufacturer programming and factory diagnostics only |
+### 4.5 Harness and shared supply
 
-Programming, debugging, and reset are intended primarily for development, manufacturing, and service purposes. Currently, user firmware programming is not supported or documented. During programming or diagnostics, I2C must be inactive and other bus devices must be isolated from the shared signals.
+For a single host and one module, run the supply and ground in the same
+harness as SDA and SCL. If chaining through an additional board position,
+verify that each connector uses its own physical orientation while
+retaining the same logical signals. The rail supplies each attached device
+that connects VCC. For modules with separate feeds, verify the rails and
+ground paths from their schematics before joining harnesses.
 
-### **4.6 Indicators and I2C Bridge**
+| Connection case | Verify |
+|---|---|
+| 3.3 V host and module | Match VCC and logic levels, and confirm the measured voltage at the farthest module. |
+| Host and module at different logic levels | Use a suitable bidirectional I2C translator and verify the pull-ups on both sides. |
+| Analog ADC and DDP together | Keep the same ground. Check the raw pin voltage range at the external ADC and keep the analog input high impedance. |
+| Two UE0139 targets | Assign separate I2C addresses in isolation before joining them to the harness. |
+| Several buses through a multiplexer | Confirm the selected channel before attributing a reading to a board. Log the channel alongside its address. |
 
-The module provides a power indicator, a firmware-controlled built-in status indicator, and a normally closed solder bridge that connects the sensor’s raw output signal to the controller ADC input. Opening the bridge isolates the raw sensor signal from the ADC, and the connection can be restored by re-soldering the bridge. The controller ADC input used for sensor acquisition is internal to the module and is not an additional external contact.
+With one 10 kΩ pull-up per line on each module, two such modules in
+parallel give 5 kΩ per line before including the host pull-ups. Three
+give approximately 3.3 kΩ. This affects the rise time and the current
+the devices must sink when pulling a line low. Check both SCL and SDA at
+the farthest device. If data becomes unreliable after expanding the harness,
+return to 100 kHz with one device, then add one branch at a time and
+compare the waveforms with the component and host limits.

@@ -1,33 +1,46 @@
-## **6 Mechanical Information**
+## 6 Mechanical Information {#mechanical-information}
 
-The current mechanical drawing defines the board outline and the dimensions
-shown below. Dimensions are in millimetres.
+![UE0139 board dimensions.](../assets/board-dimensions.png){width=4.50in}
 
-### **6.1 Board Dimensions** {.section-page}
+| Feature | Drawing value |
+|---|---|
+| PCB length × width | 27 mm × 10 mm |
+| Mounting hole H2 | Ø3.1 mm |
+| H2 center | 5 mm from a long edge, 10.8 mm from the I2C connector end |
+| Raw header contact pitch | 2.54 mm |
+| 3D models | STEP, IGES and Fusion 360 files for UE0139 V1.0.0 |
 
-![](../../../hardware/resources/unit_dimensions_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png){width=7.0in}
+Route the cable away from the active end near U1. Allow clearance for the
+populated I2C connector, the wire or probe used at J2, and the mounting hardware
+on both sides. Use the CAD model and a sample board to check the assembled
+stack, cable exit and tolerance around the sensor. The dimensions drawing shows
+nominal dimensions.
 
-**Figure 6.1 — Board dimensions.**
+For fixture design, position the magnet relative to U1. The mounting
+hole sets the fastener position. Verify the response at the closest, nominal and farthest specified
+positions. Ferromagnetic fasteners or covers can alter the flux at U1. Test the
+board in its final enclosure with those parts installed.
+[UE0139 mechanical files](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/hardware/mechanics).
 
-The drawing specifies a 27 mm × 10 mm board outline and a 3 mm mounting hole.
-It also shows the hole centerline 5 mm from the side edge and 10.8 mm from the
-connector-end edge. Use the drawing itself as the dimensional reference; do
-not derive additional dimensions by scaling the image.
+### 6.1 Mounting and repeatable alignment
 
-### **6.2 Integration Clearances** {.section-page}
+Mount with the active end accessible during verification. Use the package
+center and the sensor-facing PCB surface as repeatable references. A screw
+passing through H2 should hold the PCB without twisting the active end.
+Check its head and washer against the nearby components and copper before
+tightening. Measure the magnet-to-package clearance at both travel endpoints
+with the assembly in its final position.
 
-Leave optical clearance around the transparent TEMT6000 sensor package and its
-field of view. Provide connector insertion and cable bend clearance at the
-populated I2C connector and at any optional connector position that will be
-assembled. Keep conductive fasteners away from contacts and factory service
-points, and avoid enclosure features that shadow the sensor or indicators.
+| Mechanical variable | Minimum validation |
+|---|---|
+| Axial gap | Verify the closest possible assembly cannot contact the package, and the furthest yields sufficient signal. |
+| Lateral alignment | Check both extremes of mounting play relative to U1. Record the actual offset during calibration. |
+| Board flex | Observe the reading at rest before and after tightening the mount. |
+| Connector clearance | Check cable bend and service access with the final enclosure and installed connector positions. |
+| Surrounding metal | Re-run zero and endpoint checks after fitting screws, covers or brackets. |
+| Removable magnet | Mark polarity and mounting orientation so replacement preserves the calibrated sign. |
 
-### **6.3 Mechanical Data Not Specified**
-
-- Board thickness, dimensional tolerances, and finished mass
-- Unannotated feature coordinates and edge clearances
-- Optional connector population variants and mating-part numbers
-- Connector insertion envelope, retention force, and cable bend radius
-- Maximum top- and bottom-side component heights
-- Optical axis, keep-out cone, and enclosure-window specification
-- Reserved expansion-pad and factory service-point coordinates
+When a cable moves alongside the sensor, secure it to the fixture to avoid
+repeatedly loading the small connector or shifting the PCB. For an external
+ADC route, keep the analog path away from switched loads and compare
+stationary noise with and without those loads active.

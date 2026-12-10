@@ -1,27 +1,12 @@
-## **8 Reference Documentation**
+## 8 Technical References
 
-| Reference | Location |
+| Subject | Source |
 |---|---|
-| Board topology | [Current resource](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/hardware/resources/unit_topology_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png) |
-| Board dimensions | [Current resource](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/hardware/resources/unit_dimensions_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png) |
-| Product repository | [UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor) |
-| Hardware reference | [hardware/README.md](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/hardware/README.md) |
-| English pinout | [Released pinout — English](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/hardware/unit_pinout_v_3_1_0_ue0098_temt6000_ambient_light_sensor_en.pdf) |
-| Spanish pinout | [Released pinout — Spanish](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/hardware/unit_pinout_v_3_1_0_ue0098_temt6000_ambient_light_sensor_es.pdf) |
-| Board top view | [V0.3.1 resource](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/hardware/resources/unit_top_v_0_3_1_ue0098_temt6000.png) |
-| Board bottom view | [V0.3.1 resource](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/hardware/resources/unit_btm_v_0_3_1_ue0098_temt6000.png) |
-| Current schematic | [V2.0.0](https://github.com/UNIT-Electronics-MX/unit_devlab_temt6000_ambient_light_sensor/blob/main/hardware/unit_sch_v_2_0_0_ue0098_temt6000.pdf) |
-| Software examples | [C++ and MicroPython](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/tree/main/software/examples) |
-| Arduino library | [UNIT-Electronics-MX/unit_devlab_temt6000_library](https://github.com/UNIT-Electronics-MX/unit_devlab_temt6000_library) |
-| Local DDP device profile | [TEMT6000 DDP profile](https://github.com/UNIT-Electronics-MX/unit_devlab_temt600_ambient_light_sensor/blob/main/software/protocol/README.md) |
-| Canonical DDP definitions and Arduino library | [UNIT-Electronics-Labs/unit_devlab_ddp_library](https://github.com/UNIT-Electronics-Labs/unit_devlab_ddp_library) |
-| Comparative component page | [Vishay TEMT6000X01 — reference only](https://www.vishay.com/en/product/81579/) |
-| TEMT6000 component datasheet | [Vishay Semiconductors, *TEMT6000X01 Ambient Light Sensor*, document 81579 — comparative reference only](https://www.vishay.com/docs/81579/temt6000.pdf) |
-
-The released pinout, current board images, topology, dimensions, and schematic
-define the current visible interfaces, board layout, and
-mechanical envelope. The Vishay datasheet is
-retained only as a comparative TEMT6000X01 profile; it does not establish the
-exact orderable part fitted to this module or define complete-module ratings.
-The DDP profile defines runtime identity and digital data transport; it does
-not replace module-level electrical qualification.
+| Board, schematic, topology and mechanical files | [UE0139 hardware repository](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/hardware) |
+| DRV5055A3 behavior, electrical limits and package | [Texas Instruments DRV5055 datasheet](https://www.ti.com/lit/ds/symlink/drv5055.pdf) |
+| PY32F003L24D6 microcontroller | [Puya PY32F003L24D6 product page and datasheet](https://www.puyasemi.com/gongye/3581.html) |
+| Firmware command dispatch, Hall profiles and ADC conversion | [Hall module firmware source, revision 24cc968](https://github.com/UNIT-Electronics-Labs/unit_firmware_i2c_halleffect_module/tree/24cc9688059ec7e0fc756de88161c5d1add01e0a/firmware/src) |
+| Arduino Hall API and library dependencies | [DevLab Hall Effect 50xx library](https://github.com/UNIT-Electronics-MX/unit_devlab_halleffect_50xx_library) |
+| DDP identity, capabilities and host transactions | [DevLab DDP library](https://github.com/UNIT-Electronics-MX/unit_devlab_ddp_library) |
+| Wire abstraction for the Arduino stack | [DevLab Interface library](https://github.com/UNIT-Electronics-MX/unit_devlab_interface_library) |
+| UE0139-specific command summary and examples | [UE0139 software guide](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/software) |

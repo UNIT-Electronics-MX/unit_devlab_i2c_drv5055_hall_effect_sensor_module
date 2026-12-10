@@ -1,109 +1,58 @@
-## **1 The Board**
+## 1 Board Description {#board-description}
 
-The design supports two host paths. A Qwiic-capable controller can attach
-through the I2C positions, while an ADC-capable host or test instrument can
-sample the exposed `SIG` contact directly. Factory programming and debugging
-reuse the I2C signals; they are not a separate user interface.
+UE0139 measures the signed magnetic flux density along the sensitive axis of the
+DRV5055A3. The PY32F003 converts the sensor voltage to a 12-bit sample for I2C.
+A separate header exposes the same sensor voltage to an external instrument
+or ADC.
 
-### **1.1 Accessories** {.section-page}
+![UE0139 top view.](../assets/board-top.png){width=1.80in}
 
-The module is supplied with a Qwiic-compatible cable for connection to the I2C interface.
+![UE0139 bottom view.](../assets/board-bottom.png){width=1.80in}
 
-| Accessory | Purpose | Selection notes |
-|---|---|---|
-| JST/Qwiic-compatible cable | Connects `GND`, `VCC`, `SDA`, and `SCL` | Verify 1.00 mm pitch, connector orientation, and contact order against the populated connector |
-
-### **1.2 Recommended Test Equipment** 
-
-The following equipment may be used for integration, testing, and validation. These items are not included with the module.
-
-| Equipment | Purpose | Selection notes |
-|---|---|---|
-| I2C-capable host | Scans and communicates with the module | Use 7-bit addressing and an I2C clock from 100 kHz through 400 kHz |
-| Analog test lead or carrier | Provides access to `VCC`, `GND`, and `SIG` | `SIG` must connect to a voltage-compatible ADC input |
-| Logic analyzer | Checks I2C communication activity | Use input thresholds compatible with the powered board |
-| Reference lux meter | Supports optical calibration and validation | Required for quantitative illuminance validation |
-
-### **1.3 Board Identification**
-
-| Item | Value |
+| Board item | Function |
 |---|---|
-| Product | UNIT ATOM TEMT6000 Ambient Light Sensor |
-| Brand / company | UNIT Electronics |
-| Board ecosystem | DevLab |
-| Product family | Atom |
-| Product type | I2C-compatible and direct-analog ambient-light module |
-| Optical component | TEMT6000 |
-| Interface controller | 32-bit Arm Cortex-M0+; 16 KB Flash and 2 KB SRAM |
-| Manufacturer Part Number (MPN) | UE0098 |
-| Current board artwork | |
-| Product Reference | Version 1.1.0 |
+| DRV5055A3QDBZR | Linear ratiometric Hall sensor. Its output rises or falls from mid-supply with the field component along the sensitive axis. |
+| IC1 | PY32F003L24D6TR integrates the ADC and runs the I2C target firmware. |
+| J1 / J3 / J4 | Three positions wired in parallel to the same I2C bus and supply. Check the board for installed connectors. |
+| J2 | Direct analog output, ground and supply rail. |
+| I2C solder bridge | Connects the sensor output to the MCU PA2 ADC input when closed. |
+| PWR1 / USR_LED | Red power indicator and orange indicator wired to PB5. |
+| R2 / R3 | 10 kΩ pull-ups on SCL and SDA to the board supply. |
+| TP1 to TP9 | Reset, I2C, serial and power access for board debug. |
 
-Board, pinout, schematic, and documentation revisions are controlled
-independently.
+Use the top markings to identify the raw header before connecting a cable. The
+solder bridge marked `I2C` is in the analog route to PA2. Chapter 4 gives its
+relationship to the raw output and bus, as well as the connector numbering.
 
-### **1.4 Board Components and Features**
+### 1.1 Trace the board from input to output
 
-| Component / Feature | Function | Implementation / Notes |
+Start at the J2 end when examining a physical board. U1 is the
+three-terminal sensor next to that connector. The sensor output and ground
+are accessible at J2, so both rail and sensing voltage can be checked at
+that end while the controller communicates through J1. IC1 and JP1 are in
+the middle of the PCB. J1 and the power indicator are at the other end.
+
+| Signal | Follow on the board or schematic | Test point in a powered setup |
 |---|---|---|
-| TEMT6000 sensor | Converts visible light to photocurrent | Primary ambient-light sensing element |
-| Interface controller | Samples and processes the sensor signal for I2C access | 32-bit Arm Cortex-M0+ with 16 KB Flash and 2 KB SRAM |
-| I2C connections | Provide module power and I2C bus access | `J1` is populated by default; `J3` and `J4` support optional horizontal 4-pin, 1.00 mm-pitch JST/Qwiic-compatible connectors |
-| Direct contacts | Provide direct access to `VCC`, `GND`, and analog `SIG` | Intended for analog signal access and external ADC measurement |
-| I2C disable bridge | Allows the I2C interface to be disabled | Cut `JP1` to disable I2C operation |
-| Power indicator | Indicates that the board is powered | Onboard `PWR` indicator |
-| Built-in status indicator | Provides firmware-controlled status indication | Onboard `USR_LED` indicator |
-| Reserved expansion pads | Provide connections reserved for future expansion | No user function is currently assigned |
-| Factory service functions | Support controller programming, debugging, and reset | Reserved for manufacturer use; programming signals share the I2C interface |
+| Power | From J1 VCC or J2 VCC through the shared VSYS net | Measure VCC relative to GND at the module while it is connected. |
+| Sensor output | From U1 OUT to J2 SIG and the input side of JP1 | Probe J2 SIG while applying a stationary magnetic field. |
+| ADC input | From the other side of JP1 to PA2 at IC1 | Use the DDP ADC code to verify the route. Check continuity with power off if needed. |
+| I2C data | From J1/J3/J4 SDA to IC1 with a pull-up to VSYS | Observe SDA at the connector or TP2 during an I2C transaction. |
+| I2C clock | From J1/J3/J4 SCL to IC1 with a pull-up to VSYS | Observe SCL at the connector or TP3 and verify clock rate. |
 
-### **1.5 Board Layout and Reference Designators** {.section-page}
+Record the raw signal and DDP responsiveness independently during
+troubleshooting. Power reaches the sensor and MCU through the same rail,
+while JP1 controls whether the sensor signal reaches the MCU. It is
+possible to have a powered sensor and a responsive bus with an interrupted
+signal path between them. The J2 measurement identifies which side of JP1
+to inspect.
 
-![](../../../hardware/resources/unit_topology_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png){width=7.0in}
+### 1.2 Board identification at service time
 
-**Figure 1.1 — Location of components and reference designators on the top and
-bottom sides of the PCB.**
-
-This drawing is a component-location reference. It helps locate parts named in
-the schematic and in the table below; it does not define connector pin order
-or indicate that every connector footprint is populated.
-
-The top side contains the TEMT6000 sensor (`Q1`), interface controller (`IC1`),
-direct `VCC`/`GND`/`SIG` contacts (`J2`), and the I2C connector installed by
-default (`J1`). The bottom side provides two additional footprints, `J3` and
-`J4`, for optional horizontal I2C connectors. `J1`, `J3`, and `J4` carry the
-same `GND`, `VCC`, `SDA`, and `SCL` signals and provide access to the same I2C
-bus.
-
-The drawing also locates the I2C-disable bridge (`JP1`), the power and status
-indicators, and factory test points. Refer to Chapter 4 for user connections
-and to the released schematic for circuit-level information.
-
-| Ref. | Description |
-|---|---|
-| `Q1` | TEMT6000 ambient-light sensor |
-| `IC1` | Onboard interface controller |
-| `J1` | Factory-populated 4-pin, 1.00 mm-pitch I2C connector |
-| `J3`, `J4` | Two optional horizontal 4-pin, 1.00 mm-pitch I2C connector positions |
-| `J2` | Direct `VCC`/`GND`/`SIG` contacts |
-| `JP1` | Cuttable bridge for disabling I2C operation |
-| `PWR` | Power indicator |
-| `USR_LED` | Built-in status indicator |
-| `TP1`–`TP7` | Factory test points |
-
-### **1.5 Board Views** {.section-page}
-
-![](../../../hardware/resources/unit_top_v_0_3_1_ue0098_temt6000.png){width=2.35in}
-
-The top view shows the direct sensor contacts, controller, sensor, mounting
-hole, indicator circuitry, and the factory-populated I2C connector.
-
-![](../../../hardware/resources/unit_btm_v_0_3_1_ue0098_temt6000.png){width=2.35in}
-
-The bottom view shows the I2C connection points, reserved expansion pads,
-factory service markings, and the optional horizontal connector positions.
-The I2C signals are shared with the controller's factory programming and
-debugging interface; there is no separate user-accessible SWD connector.
-
-### **1.6 Handling** {.section-page}
-
-Use normal ESD precautions. Keep the transparent sensor package clean and optically unobstructed. Remove power before changing connectors or modifying the I2C solder bridge.
+Use the MPN and the DRV5055 marking to match the manual to the assembled
+product. During firmware replacement, also record the advertised DDP
+hardware and firmware versions, analog capability and active address.
+The same address and ID can identify a different Hall firmware profile,
+so verify the completed analog transaction against a known test field
+after reprogramming. Use the schematic package and routing to verify
+the actual board if its markings differ from the illustrations.

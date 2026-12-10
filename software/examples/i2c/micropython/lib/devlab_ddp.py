@@ -38,6 +38,7 @@ DDP_BLOCK_SYSTEM = const(0xF0)
 DEVICE_JOYSTICK = const(0x0101)
 DEVICE_TEMT6000 = const(0x0102)
 DEVICE_DS18B20 = const(0x0103)
+DEVICE_HALL = const(0x0109)
 DEVICE_WS12XX_NEO = const(0x0400)
 
 CMD_GET_DEVICE_ID = const(0x00)
@@ -63,6 +64,7 @@ CMD_SET_ADC_AVERAGING = const(0x62)
 CMD_GET_ADC_AVERAGING = const(0x63)
 
 CMD_TEMT6000_RAW = const(0x80)
+CMD_HALL_RAW = const(0x80)
 
 CMD_RELAY_OFF = const(0xA0)
 CMD_RELAY_ON = const(0xA1)
@@ -164,6 +166,7 @@ _DEVICE_NAMES = {
     DEVICE_JOYSTICK: "joystick",
     DEVICE_TEMT6000: "temt6000",
     DEVICE_DS18B20: "ds18b20",
+    DEVICE_HALL: "hall-effect",
     DEVICE_WS12XX_NEO: "ws12xx-neopixel",
 }
 

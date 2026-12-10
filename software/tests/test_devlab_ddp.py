@@ -103,6 +103,25 @@ class DevLabDDPTests(unittest.TestCase):
             sleep_ms=delay_log.append,
         )
 
+    def test_hall_profile_preserves_adc_failure_sentinel(self):
+        address = 0x29
+        bus = ScriptedI2C(
+            command_steps(address, ddp.CMD_GET_PROTOCOL, (1, 0))
+            + command_steps(address, ddp.CMD_GET_DEVICE_ID, (0x09, 0x01))
+            + command_steps(address, ddp.CMD_GET_FIRMWARE_VERSION, (1, 1))
+            + command_steps(address, ddp.CMD_GET_HARDWARE_VERSION, (1, 0))
+            + command_steps(address, ddp.CMD_GET_CAPABILITIES, (0x99, 0x01, 0, 0))
+            + command_steps(address, 0x80, (0xFF, 0x0F))
+            + command_steps(address, 0x80, (0xFF, 0xFF))
+        )
+        master = ddp.Master(bus, expected_device_id=ddp.DEVICE_HALL, sleep_ms=lambda _: None)
+
+        info = master.require_expected_device(address)
+        self.assertTrue(info.has_capability(ddp.DDP_CAP_ANALOG_INPUT))
+        self.assertEqual(master.read_sensor_u16(address, ddp.CMD_HALL_RAW, verify=False), 4095)
+        self.assertEqual(master.read_sensor_u16(address, ddp.CMD_HALL_RAW, verify=False), 0xFFFF)
+        bus.assert_done()
+
     def test_identify_decodes_little_endian_metadata(self):
         bus = ScriptedI2C(identity_steps(0x20))
         master = self.make_master(bus)

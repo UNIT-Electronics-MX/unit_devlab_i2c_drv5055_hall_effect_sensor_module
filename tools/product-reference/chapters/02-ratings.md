@@ -1,150 +1,104 @@
-## **2 Ratings**
+## 2 Ratings and Specifications {#ratings-and-specifications}
 
-This chapter summarizes the electrical operating conditions and interface
-characteristics relevant to integrating the UNIT ATOM TEMT6000. It covers the
-module supply, I2C operation, analog sensor path, controller capabilities, and
-ambient-light sensor characteristics. Use these ratings to select a compatible
-power source and host interface and to identify the electrical characteristics
-that require application-specific verification.
+### 2.1 Board integration conditions
 
-### **2.1 Recommended Operating Conditions** {.section-page}
-
-| Symbol | Description | Min. | Typ. | Max. | Unit |
-|---|---|---:|---:|---:|---|
-| `VCC` | Module supply voltage | — | 3.3 or 5 | — | V |
-| `VI2C` | I2C logic-high and pull-up voltage | — | `VCC` | — | V |
-| `fSCL` | I2C clock frequency | 100 | — | 400 | kHz |
-| `VSIG` | Direct analog `SIG` voltage range | — | Not specified | — | V |
-| `ICC` | Module supply current | — | Not specified | — | mA |
-| `TA` | Module ambient operating temperature | Not specified | — | Not specified | °C |
-
-The `VCC` values are the supported nominal operating points; they are not
-complete-module absolute maximum ratings. The validated continuous supply
-range around each nominal point is not specified.
-
-Use a current-limited source during initial bring-up. The I2C pull-ups follow
-the module supply, so the host must tolerate the actual bus voltage. When the
-module operates at 5 V with a 3.3 V host, bidirectional level translation may
-be required.
-
-The direct `SIG` range requires analog-stage verification and measurement.
-Module current consumption must include the controller, indicators, pull-ups,
-and sensor load. The complete-module ambient-temperature range has not been
-qualified. I2C pull-up resistance, bus capacitance, and complete-module
-absolute maximum ratings are also not specified.
-
-### **2.2 Digital Interface and Firmware Characteristics**
-
-| Parameter | Value | Description |
-|---|---:|---|
-| I2C addressing | 7-bit slave | Valid configurable addresses are `0x08..0x77` |
-| Factory I2C address | `0x20` (7-bit) | Pass `0x20` directly to the host I2C library; `0x40` is the 8-bit write address, not the device address |
-| Device protocol | DDP v1.0 | Command transaction followed by an exact-length read transaction |
-| Logical Device ID | `0x0102` | TEMT6000 identity; independent of the I2C address |
-| Firmware / hardware | 1.0 / 1.0 | Current observable controller profile |
-| Capability bitmap | `0x000001B9` | I2C configuration, analog input, sensor data, relay, watchdog, and persistent configuration |
-| Raw digital sample | `0` to `4095` | 12-bit ADC code returned as an unsigned 16-bit little-endian value |
-| ADC update interval | Approximately 20 ms | Background acquisition; an I2C read returns the latest published sample |
-| Command processing delay | 2 to 5 ms | Use 5 ms conservatively before reading |
-| Pending setter timeout | 250 ms | Parameter must arrive before expiry |
-
-These values describe the currently documented digital behavior. Detailed DDP
-commands and transaction sequences are provided in Chapter 3.
-
-### **2.3 Onboard Interface Controller**
-
-The onboard controller acquires the analog output of the TEMT6000 and provides
-the processed sensor data through the module's I2C interface. The controller is
-not exposed as a general-purpose microcontroller and is not intended for
-user programming.
-
-| Feature | Module implementation |
+| Parameter | UE0139 integration detail |
 |---|---|
-| Internal controller | 32-bit Arm Cortex-M0+ |
-| Sensor acquisition | 12-bit ADC |
-| User digital interface | I2C |
-| I2C addressing | 7-bit addressing |
-| Supported I2C clock | 100 kHz and 400 kHz |
-| Direct sensor access | Analog `SIG` contact |
-| Programming and debugging | Reserved for factory use |
+| Power rail | The connectors label it `VCC`. The schematic calls it `VSYS` and uses it for the DRV5055, MCU and I2C pull-ups. |
+| Initial bench supply | 3.3 V regulated with a compatible host and shared ground. Bring up one module first at 100 kHz. |
+| Bus levels | SDA and SCL pull up to the board rail through 10 kΩ resistors. Check the host's I/O levels before wiring, especially with a 5 V supply or other parallel pull-ups. |
+| Raw output | Single-ended, ground-referenced sensor voltage at J2. Use a high-impedance input with a range suitable for the sensor supply. |
+| Board electrical qualification | Complete-module supply range, current consumption, current available at the connectors, and temperature limits are unspecified. |
 
-### **2.4 TEMT6000 Maximum Ratings**
+The DRV5055 and PY32F003 have different supply limits. Choose the integration
+voltage from the whole setup, including the sensor, I2C host, any translator,
+and the voltage that reaches the external ADC at J2. The board's power and user
+indicators also contribute to module supply current.
 
-These component-level reference ratings describe a TEMT6000 profile. They are
-not absolute maximum ratings for the complete module and do not establish
-limits for the controller, indicators, pull-ups, connectors, or other board
-components.
+### 2.2 DRV5055A3 component characteristics
 
-| Parameter | Symbol | Value | Unit |
-|---|---:|---:|---|
-| Collector-emitter voltage | `VCEO` | 6 | V |
-| Emitter-collector voltage | `VECO` | 1.5 | V |
-| Collector current | `IC` | 20 | mA |
-| Power dissipation at 25 °C | `PV` | 100 | mW |
-| Junction temperature | `Tj` | 100 | °C |
-| Component operating temperature | `Tamb` | −40 to +100 | °C |
+| Characteristic | At 3.3 V | At 5 V |
+|---|---:|---:|
+| Recommended sensor supply range | 3.0–3.63 V | 4.5–5.5 V |
+| Quiescent output at zero field, typical | 1.65 V | 2.5 V |
+| A3 sensitivity at 25 °C, typical | 15 mV/mT | 25 mV/mT |
+| A3 linear field range at 25 °C, minimum | ±88 mT | ±85 mT |
+| Sensor supply current at zero field, typical / maximum | 2 / 4 mA | 3 / 5 mA |
 
-### **2.5 TEMT6000 Characteristics** {.section-page}
+The component has a typical sensing bandwidth of 20 kHz. The board-level
+acquisition rate depends on the ADC, firmware transaction handling and host
+polling. The datasheet defines its sensitivity and linear range with specified
+test conditions. Use those conditions when evaluating an assembly across
+temperature or near saturation. The raw header shares the driven sensor output
+with the ADC when the bridge is closed. Keep external loading small.
 
-The following component-level reference characteristics apply at 25 °C unless
-otherwise noted. They are not guaranteed complete-module performance values.
+### 2.3 PY32F003L24D6TR component characteristics
 
-| Parameter | Test condition | Min. | Typ. | Max. | Unit |
-|---|---|---:|---:|---:|---|
-| Collector dark current | `VCE = 5 V`, `Ev = 0` | — | 3 | 50 | nA |
-| Collector light current | `Ev = 20 lx`, CIE illuminant A, `VCE = 5 V` | 3.5 | 10 | 16 | µA |
-| Collector light current | `Ev = 100 lx`, CIE illuminant A, `VCE = 5 V` | — | 50 | — | µA |
-| Collector-emitter capacitance | `VCE = 0 V`, `f = 1 MHz`, dark | — | 16 | — | pF |
-| Collector-emitter saturation voltage | `Ev = 20 lx`, `IPCE = 1.2 µA` | — | 0.1 | — | V |
-| Angle of half sensitivity | — | — | ±60 | — | degrees |
-| Peak sensitivity wavelength | — | — | 570 | — | nm |
-| Spectral bandwidth at half sensitivity | — | 440 | — | 800 | nm |
-
-### **2.6 Analog Signal Path**
-
-The TEMT6000 analog signal is developed across a 10 kΩ resistor (`R1`) to
-ground. The resulting `SIGNAL` net is connected to the controller ADC input and
-the external `VCC`/`GND`/`SIG` contacts.
-
-As a first-order estimate, `VSIGNAL ≈ IPCE × 10 kΩ` outside saturation. Applying the typical 100 lx photocurrent from the comparative TEMT6000 data gives an estimated signal of approximately 0.50 V. This calculation is an engineering estimate and must not be interpreted as a guaranteed or calibrated lux output.
-
-The direct `SIG` range, analog transfer accuracy, source impedance, loading behavior, and complete-module response still require measurement and qualification.
-
-### **2.7 Module-Level Characteristics**
-
-The following characteristics are established for the current module
-implementation and are described in the preceding sections.
-
-| Characteristic | Current module specification |
+| Characteristic | MCU component specification |
 |---|---|
-| Nominal supply voltage | 3.3 V or 5 V |
-| Digital interface | I2C, 7-bit slave |
-| Factory I2C address | `0x20` |
-| Configurable I2C address range | `0x08` to `0x77` |
-| I2C clock frequency | 100 kHz to 400 kHz |
-| Sensor acquisition | 12-bit ADC |
-| Raw digital output | 0 to 4095 |
-| ADC update interval | Approximately 20 ms |
-| Command processing delay | 2 to 5 ms |
-| Direct analog access | `SIG` contact connected to the TEMT6000 signal path |
-| Sensor load resistor | 10 kΩ to GND |
+| Core and memory | 32-bit Arm Cortex-M0+, 16 KB Flash, 2 KB SRAM for the x6 part |
+| Operating supply | 1.7–5.5 V within Puya conditions |
+| Operating ambient temperature | −40 to +85 °C for the specified MCU |
+| Analog input | 12-bit ADC. UE0139 uses PA2 / ADC channel 2. |
+| I2C peripheral | Standard-mode and Fast-mode. The firmware reference configures 400 kHz. |
 
-Additional characteristics such as complete-module absolute maximum ratings,
-supply-current limits, guaranteed analog-output accuracy, calibrated lux
-accuracy, board-level operating-temperature range, and environmental
-qualification are not specified unless explicitly stated elsewhere in this
-Product Reference.
+### 2.4 Firmware and host interface
 
-Component-level ratings shall not be interpreted as guaranteed ratings of the
-complete module.
+| Parameter | Analog firmware profile |
+|---|---|
+| Protocol | DevLab Device Protocol 1.0 |
+| Device ID | `0x0109`, shared by the Hall firmware variants |
+| Reported firmware / hardware | 1.1 / 1.0 |
+| Factory I2C address | `0x29` (7-bit) |
+| Configurable address range | `0x08`–`0x77`, with configuration stored in MCU Flash |
+| Acquisition | On demand. Four 12-bit conversions averaged after a discarded settling conversion. |
+| Result encoding | Unsigned 16-bit little-endian. `0`–`4095` is the ADC code domain. `0xFFFF` indicates acquisition failure. |
+| Analog capabilities | `I2C_CONFIG`, `ANALOG_INPUT`, `SENSOR_DATA`, `WATCHDOG`, `PERSISTENT_CONFIG` (`0x00000199`) |
 
-### **2.8 Electrical Precautions**
+The Arduino host stack uses the Hall-effect driver with `DevLabDDP` and
+`DevLab_Interface`. MicroPython and other I2C hosts can implement the same wire
+transactions if their hardware and runtime expose a compatible I2C controller.
 
-1. Use a current-limited 3.3 V or 5 V supply during engineering bring-up.
-2. Verify connector orientation and establish a common ground before applying power.
-3. Do not exceed the controller upper operating-voltage limit of 5.5 V.
-4. When operating the module at 5 V, verify host compatibility with the actual voltage present on `SDA`, `SCL`, and `SIG`. Use appropriate level translation when required.
-5. During normal operation, use the I2C connection points only for I2C communication. The same physical signals are shared with the controller's factory programming and debugging functions; SWD is not provided as a separate user interface.
-6. Do not attempt firmware replacement or external debugging through the I2C connection points. Programming, debugging, and reset functions are reserved for manufacturer use and factory diagnostics.
-7. Remove power before cutting, soldering, or reworking the I2C disable bridge or optional connector positions.
-8. Verify the current released schematic, component specifications, and interface documentation before production integration.
+### 2.5 Resolution and uncertainty
+
+Resolution is the change represented by one nominal ADC code. Accuracy depends
+on how closely the inferred field matches a known applied field. With the ADC
+reference tied to the sensor rail, one code represents about 0.81 mV at
+3.3 V and 1.22 mV at 5 V. Using the typical sensitivity at each supply, this
+corresponds to approximately 0.054 mT and 0.049 mT respectively.
+
+| Contribution | What can be observed | What to record |
+|---|---|---|
+| Sensor zero-field offset | TI specifies a 1.59–1.71 V output at 3.3 V and 25 °C for zero applied field. That span alone corresponds approximately to codes 1973–2122. | Baseline at the installed operating point after supply settles. |
+| Sensitivity variation | Boards can report different changes in code for the same known field step. | Raw codes and applied field at two or more reference points. |
+| Supply and reference | Raw voltage changes with the rail even when the normalized ratio is similar. | Measure VSYS and record which ADC uses it as a reference. |
+| Temperature | Offset, sensitivity and magnet flux can shift with temperature. | Baseline and span through the intended operating range. |
+| Quantization and noise | Stationary samples can move by several codes around the same level. | Range or standard deviation of valid samples at each test point. |
+| Fixture tolerance | Gap, package alignment and ferromagnetic parts alter the field seen by the sensor. | Mechanical dimensions and assembly state for each dataset. |
+
+The A3 component includes temperature compensation intended for magnets with
+the temperature behavior described by Texas Instruments. Verify the assembled
+response with the chosen magnet material and fixture. When comparing samples,
+keep the number and spacing of conversions consistent.
+
+### 2.6 Bus and acquisition limits
+
+The 20 kHz sensor bandwidth describes changes at the sensor output. A DDP read
+includes a command transfer, analog acquisition, a processing interval, a
+reply transfer and host processing. A host that waits 5 ms for processing
+and 100 ms between prints therefore delivers roughly nine or ten samples
+per second under otherwise light load. A faster bus shortens the transfers
+while leaving the example delay and ADC operation in place.
+
+| Quantity | Source of the value |
+|---|---|
+| ADC resolution and averaging policy | Firmware configuration and Hall conversion routine |
+| Bus clock | Host's actual SCL rate, target configuration, wiring and pull-ups |
+| Nominal interval in the example | DDP processing delay plus 100 ms after each report |
+| End-to-end rate and jitter | Timestamps from completed valid samples on the intended host |
+| Shortest event captured | Fixture input, acquisition interval, filtering and decision policy |
+
+For timed measurements, use a hardware ADC clock at J2 or measure sustained
+DDP throughput with timestamps on the target application. Derive a minimum
+event width from repeated trials at different phases relative to the host
+polling interval. Include errors and retries when calculating usable throughput.
