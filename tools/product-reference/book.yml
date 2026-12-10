@@ -1,11 +1,11 @@
 ---
-title: "UNIT ATOM TEMT6000"
-subtitle: "I2C-Compatible Ambient Light Sensor — Hardware Revision V0.3.1"
+title: "DevLab I2C DRV5055 Hall Effect Sensor Module"
+subtitle: "Product Reference Manual"
 author: "UNIT Electronics"
 lang: en-US
-mpn: "UE0098"
-version: "1.1.0"
-date: "2026-08-31"
+mpn: "UE0139"
+version: "1.0.0"
+date: "2026-12-09"
 toc-title: "Contents"
 
 # The order of this list determines the chapter order in the final document.

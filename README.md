@@ -1,13 +1,13 @@
-# DevLab: I2C TEMT6000 Ambient Light Sensor
+# DevLab: I2C DRV5055 Hall Effect Sensor
 
-The **DevLab I2C TEMT6000 Ambient Light Sensor** is a small ambient light sensor module that contains the **TEMT6000 phototransistor** and a **microcontroller**.This version has a **I2C interface** that allows the sensor signal to be captured, processed and accessed digitally from an I2C host, unlike a typical TEMT6000 module which only offers an analog output.
+The **DevLab I2C DRV5055 Hall Effect Sensor** is a compact magnetic field sensor module that combines the **TI DRV5055A3 ratiometric linear Hall effect sensor** with a **microcontroller**. This version has an **I2C interface** that allows the sensor signal to be captured, processed and accessed digitally from an I2C host, unlike a typical DRV5055 module which only offers an analog output.
 
-The module also includes a dedicated header for direct access to the **raw sensor signal** allowing the TEMT6000 output to be used directly for analog measurements, testing, characterization or custom signal processing. The board has three I2C connections, which makes it easy to integrate with other DevLab modules and I2C based systems.
+The module also includes a dedicated header for direct access to the **raw sensor signal**, allowing the DRV5055 output to be used directly for analog measurements, testing, characterization or custom signal processing. The board has three I2C connections, which makes it easy to integrate with other DevLab modules and I2C based systems.
 
 
 <div align="center">
 
-  <img src="hardware/resources/unit_top_v_0_3_1_ue0098_temt6000.png" width="300px" alt="DevLab I2C TEMT6000 Ambient Light Sensor">
+  <img src="hardware/resources/unit_top_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.png" width="300px" alt="DevLab I2C DRV5055 Hall Effect Sensor">
 
 </div>
 
@@ -16,10 +16,10 @@ The module also includes a dedicated header for direct access to the **raw senso
 
 ### Quick Setup
 
-[<img src="https://img.shields.io/badge/Product%20Wiki-blue?style=for-the-badge" alt="Product Wiki">](https://wiki.uelectronics.com/wiki/devlab-temt6000-ambient-light-sensor)
-[<img src="https://img.shields.io/badge/Datasheet-green?style=for-the-badge" alt="Datasheet">](https://github.com/UNIT-Electronics-MX/unit_devlab_temt6000_ambient_light_sensor/blob/main/hardware/unit_datasheet_v_1_0_0_ue0098_temt6000_ambient_light_sensor_en.pdf)
+[<img src="https://img.shields.io/badge/Product%20Wiki-blue?style=for-the-badge" alt="Product Wiki">](https://wiki.uelectronics.com/wiki/devlab-drv5055-hall-effect-sensor)
+[<img src="https://img.shields.io/badge/Datasheet-green?style=for-the-badge" alt="Datasheet">](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/blob/main/docs/hardware/unit_product_reference_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.pdf)
 [<img src="https://img.shields.io/badge/Buy%20Now-orange?style=for-the-badge" alt="Buy Now">](https://uelectronics.com/)
-[<img src="https://img.shields.io/badge/Getting%20Started-purple?style=for-the-badge" alt="Getting Started">](https://github.com/UNIT-Electronics-MX/unit_devlab_temt6000_ambient_light_sensor/tree/main/software)
+[<img src="https://img.shields.io/badge/Getting%20Started-purple?style=for-the-badge" alt="Getting Started">](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/software)
 
 </div>
 
@@ -28,24 +28,26 @@ The module also includes a dedicated header for direct access to the **raw senso
 
 | Feature | Description |
 |---|---|
-| Sensor | TEMT6000 Ambient Light Sensor |
-| Sensor Type | Ambient light phototransistor |
-| Onboard MCU | 32-bit Arm Cortex-M0+ |
+| Sensor | TI DRV5055A3QDBZR |
+| Sensor Type | Ratiometric linear Hall effect sensor (bipolar) |
+| Sensitivity | 15 mV/mT at 3.3 V · 25 mV/mT at 5 V |
+| Magnetic Range | ±88 mT at 3.3 V · ±85 mT at 5 V |
+| Onboard MCU | PY32F003L24D6TR (32-bit Arm Cortex-M0+) |
 | Main Interface | I2C |
 | Raw Signal Access | Direct sensor signal available through dedicated header |
 | I2C Connectivity | 3 I2C connectors |
 | Status Indicators | Power and user/status LEDs |
 | Debug / Test | Dedicated test points |
-| Module Function | Ambient light acquisition and I2C sensor interface |
+| Module Function | Magnetic field acquisition and I2C sensor interface |
 
 
 ## How It Works
 
-The **TEMT6000** phototransistor generates a signal according to the incident ambient light level.
+The **DRV5055** generates an analog voltage proportional to the magnetic flux density perpendicular to the package. With no magnetic field the output rests at **VCC / 2**; it rises with one magnetic pole (south) and falls with the other (north).
 
-This signal is connected directly to the onboard **microcontroller**, which can acquire and process the sensor output and make the resulting information available through the **I2C interface**.
+This signal is connected directly to the onboard **microcontroller**, which acquires and processes the sensor output and makes the resulting information available through the **I2C interface**.
 
-The board also exposes the sensor signal through the **RAW Signal Header**, allowing direct access to the unprocessed TEMT6000 output independently of the I2C interface.
+The board also exposes the sensor signal through the **RAW Signal Header**, allowing direct access to the unprocessed DRV5055 output independently of the I2C interface.
 
 This architecture provides two ways to work with the sensor:
 
@@ -53,17 +55,14 @@ This architecture provides two ways to work with the sensor:
 - **RAW signal:** Direct access to the sensor output for analog measurements, testing, or custom processing.
 
 
-
-
-
 ## Use Cases
 
-- Ambient light monitoring.
-- Automatic display brightness adjustment.
-- Smart lighting systems.
-- Home and industrial automation.
-- IoT environmental monitoring.
-- Light-level data logging.
+- Magnet position and proximity sensing.
+- Linear and rotary position measurement.
+- Current sensing with a magnetic concentrator.
+- Joystick, lever and throttle position sensing.
+- Open/close and tamper detection.
+- Magnetic field strength measurement.
 - Educational and prototyping applications.
 - Sensor characterization using the RAW signal output.
 - Integration into I2C sensor networks.
@@ -71,18 +70,22 @@ This architecture provides two ways to work with the sensor:
 
 ## Resources
 
-- [Schematic Diagram](https://github.com/UNIT-Electronics-MX/unit_devlab_temt6000_ambient_light_sensor/blob/main/hardware/unit_sch_v_2_0_0_ue0098_temt6000.pdf)
+- [Schematic Diagram](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/blob/main/hardware/unit_sch_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.pdf)
 
-- [Pinout Diagram](https://github.com/UNIT-Electronics-MX/unit_devlab_temt6000_ambient_light_sensor/blob/main/hardware/unit_pinout_v_0_0_2_ue0098_temt6000_ambient_light_sensor_en.pdf)
+- Pinout Diagram *(coming soon)*
 
-- [Datasheet](https://github.com/UNIT-Electronics-MX/unit_devlab_temt6000_ambient_light_sensor/blob/main/hardware/unit_datasheet_v_1_0_0_ue0098_temt6000_ambient_light_sensor_en.pdf)
+- [Datasheet](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/blob/main/docs/hardware/unit_product_reference_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.pdf)
+
+- [3D Model (STEP)](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/blob/main/hardware/mechanics/unit_3d_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.step)
+
+- [DRV5055 Datasheet (TI)](https://www.ti.com/lit/ds/symlink/drv5055.pdf)
 
 
 ## License
 
 All hardware and documentation in this project are licensed under the **MIT License**.
 
-Please refer to [`LICENSE.md`](LICENSE.md) for full terms.
+Please refer to [`LICENSE`](LICENSE) for full terms.
 
 
 <div align="center">

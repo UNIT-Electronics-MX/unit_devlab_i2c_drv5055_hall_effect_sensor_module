@@ -2,7 +2,7 @@
 
 <div align="center">
 
-<a href="./unit_sch_v_2_0_0_ue0098_temt6000.pdf">
+<a href="./unit_sch_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.pdf">
   <img src="resources/Schematics_icon.jpg?raw=false" width="450px" alt="Schematics"/>
   <br/>Schematics
 </a>
@@ -20,7 +20,7 @@
 | Interface | Details |
 |-----------|---------|
 | **Primary Interface** | I2C |
-| **Sensor Interface** | TEMT6000 analog signal |
+| **Sensor Interface** | DRV5055 ratiometric analog signal |
 | **Raw Signal Access** | Dedicated RAW Signal Header |
 | **I2C Connectors** | 3 × JST 4-pin, 1.0 mm pitch |
 | **I2C Lines** | SDA, SCL |
@@ -34,14 +34,14 @@
 
 ## Technical Specifications
 
-The UE0098 integrates a **TEMT6000 ambient light sensor** with a
-**microcontroller**, which acts as the interface between
-the sensor signal and the I2C bus.
+The UE0139 integrates a **DRV5055A3 ratiometric linear Hall effect sensor**
+with a **microcontroller**, which acts as the interface between the sensor
+signal and the I2C bus.
 
-The TEMT6000 output is available for
-signal acquisition and processing. The same sensor signal is also
-exposed through a dedicated **RAW Signal Header**, allowing direct access
-for measurement, testing, characterization, or external processing.
+The DRV5055 output is available for signal acquisition and processing. The
+same sensor signal is also exposed through a dedicated **RAW Signal Header**,
+allowing direct access for measurement, testing, characterization, or
+external processing.
 
 ### I2C Interface
 
@@ -67,51 +67,46 @@ allowing convenient integration with other compatible I2C modules.
 |:------:|------|-------------|
 | VCC | Power | Module supply voltage |
 | GND | Power | Ground reference |
-| SIGNAL | Analog | Direct TEMT6000 sensor signal |
+| SIGNAL | Analog | Direct DRV5055 sensor output |
 
 </div>
 
-> **Note:** The RAW Signal Header provides direct access to the TEMT6000
-> sensor signal independently of the I2C interface.
+> **Note:** The RAW Signal Header provides direct access to the DRV5055
+> sensor signal independently of the I2C interface. The output is
+> ratiometric: it rests at VCC / 2 with no magnetic field applied.
 
 
-## TEMT6000 Electrical Characteristics
+## DRV5055A3 Electrical Characteristics
 
-The following characteristics correspond to the **TEMT6000 sensor**
-itself and should not be interpreted as electrical limits for the
-complete UE0098 module.
+The following characteristics correspond to the **DRV5055A3 sensor** itself
+and should not be interpreted as electrical limits for the complete UE0139
+module.
 
 <div align="center">
 
 | Symbol | Description | Min | Typ | Max | Unit |
 |--------|-------------|-----|-----|-----|------|
-| V_CEO | Collector-emitter voltage | - | - | 6 | V |
-| I_C | Collector current | - | - | 20 | mA |
-| V_ECO | Emitter-collector voltage | - | - | 1.5 | V |
-| P_V | Power dissipation | - | - | 100 | mW |
-| φ | Angle of half sensitivity | - | ±60 | - | deg |
-| λ_P | Wavelength of peak sensitivity | - | 570 | - | nm |
-| λ_0.5 | Spectral bandwidth range | 440 | - | 800 | nm |
+| V_CC | Supply voltage (3.3 V range) | 3.0 | 3.3 | 3.63 | V |
+| V_CC | Supply voltage (5 V range) | 4.5 | 5.0 | 5.5 | V |
+| I_CC | Supply current | - | 6 | 10 | mA |
+| V_Q | Quiescent output (B = 0 mT) | - | V_CC / 2 | - | V |
+| S | Sensitivity at V_CC = 3.3 V | - | 15 | - | mV/mT |
+| S | Sensitivity at V_CC = 5 V | - | 25 | - | mV/mT |
+| B_L | Linear magnetic range at 3.3 V | - | ±88 | - | mT |
+| B_L | Linear magnetic range at 5 V | - | ±85 | - | mT |
+| BW | Sensing bandwidth | - | 20 | - | kHz |
+| S_TC | Sensitivity temperature compensation | - | 0.12 | - | %/°C |
+| T_A | Operating ambient temperature | -40 | - | 125 | °C |
 
 </div>
 
-> **Note:** Refer to the Vishay TEMT6000 datasheet for complete sensor
-> electrical and optical characteristics.
+> **Note:** Refer to the Texas Instruments DRV5055 datasheet for complete
+> sensor electrical and magnetic characteristics.
 
 
 ## Pinout
 
-<div align="center">
-
-<a href="./unit_pinout_v_3_1_0_ue0098_temt6000_ambient_light_sensor_en.pdf">
-  <img src="./resources/unit_pinout_v_3_1_0_ue0098_temt6000_ambient_light_sensor_en.jpg" width="500px">
-  <br/>Pinout
-</a>
-
-<br/><br/>
-
-</div>
-
+> **Pending:** the pinout diagram for this revision is in preparation.
 
 ### Pinout Details
 
@@ -136,28 +131,25 @@ complete UE0098 module.
 |-----------|----------|-------------|
 | VCC | Power Supply | Module power supply |
 | GND | Ground | Common ground reference |
-| SIGNAL | Raw Sensor Signal | Direct TEMT6000 output signal |
+| SIGNAL | Raw Sensor Signal | Direct DRV5055 output signal |
 
 </div>
 
 
 ## Topology
 
-<div align="center">
+> **Pending:** the topology image for this revision is in preparation.
 
-<a href="./resources/unit_topology_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png">
-  <img src="./resources/unit_topology_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png" width="300px">
-  <br/>Topology
-</a>
+<div align="center">
 
 | Ref. | Description |
 |------|-------------|
-| TEMT6000 | Ambient Light Sensor |
-| IC1 | PY32F003L24D6TR I2C Driver / |
+| DRV5055 | DRV5055A3QDBZR Ratiometric Linear Hall Effect Sensor |
+| IC1 | PY32F003L24D6TR Microcontroller / I2C Interface |
 | J1, J3, J4 | I2C JST 4-pin, 1.0 mm pitch connectors |
 | J2 | RAW Signal Header |
-| PWR | Power status LED |
-| USR_LED | User / status LED |
+| PWR | Power status LED (red) |
+| USR_LED | User / status LED (orange) |
 | TP | Test points |
 
 </div>
@@ -167,34 +159,36 @@ complete UE0098 module.
 
 The module uses the following signal architecture:
 
-**TEMT6000 → Raw Sensor Signal → microcontroller → I2C**
+**DRV5055 → Raw Sensor Signal → microcontroller → I2C**
 
-The TEMT6000 generates an analog signal according to the incident light
-level. This signal is acquired by the onboard PY32F003,
-which can process the sensor information and expose it through the I2C
-interface.
+The DRV5055 generates an analog voltage proportional to the magnetic flux
+density. This signal is acquired by the onboard PY32F003, which can process
+the sensor information and expose it through the I2C interface.
 
 In parallel, the unprocessed sensor signal remains available through the
 **RAW Signal Header**:
 
-**TEMT6000 → RAW Signal Header**
+**DRV5055 → RAW Signal Header**
 
-This architecture allows the module to be used both as an I2C ambient
-light sensor and as a platform for direct access to the TEMT6000 signal.
+This architecture allows the module to be used both as an I2C magnetic field
+sensor and as a platform for direct access to the DRV5055 signal.
 
 
-## Dimensions
+## Board Views
 
 <div align="center">
 
-<a href="./resources/unit_dimensions_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png">
-  <img src="./resources/unit_dimensions_v_3_1_0_ue0098_temt6000_ambient_light_sensor.png" width="500px">
-  <br/>Dimensions
-</a>
+<img src="./resources/unit_top_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.png" width="300px" alt="Top view">
+<img src="./resources/unit_btm_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.png" width="300px" alt="Bottom view">
 
 </div>
 
 
+## Dimensions
+
+> **Pending:** the dimensions drawing for this revision is in preparation.
+
+
 ## Reference
 
-- [TEMT6000 Datasheet](https://www.vishay.com/docs/84374/temt6000.pdf)
+- [DRV5055 Datasheet](https://www.ti.com/lit/ds/symlink/drv5055.pdf)
