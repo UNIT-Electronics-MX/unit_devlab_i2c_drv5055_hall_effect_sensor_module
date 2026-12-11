@@ -75,6 +75,8 @@ profiles report digital input capability and return one byte for `0x80`.
 Check the identity together with the announced analog capability to distinguish
 the UE0139 firmware profile expected by this guide.
 
+Select the response length from the installed firmware profile. The DRV5055 analog build returns two little-endian bytes from `0x80` and `0x60`. Reject `0xFFFF` as an ADC failure before converting the sample to voltage. The documented DRV5013 and DRV5032 digital builds use `0x80` or `0x40` for one byte, with bit 0 set when a magnet is detected. The analog selector `0x60` is unavailable in those digital builds.
+
 ### **3.4 Interpreting Voltage and Codes**
 
 For the sensor component in its linear region, the model is
