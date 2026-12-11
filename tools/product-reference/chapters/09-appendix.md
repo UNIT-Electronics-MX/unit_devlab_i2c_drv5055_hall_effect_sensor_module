@@ -1,6 +1,6 @@
-## 9 Appendix
+## **9 Appendix**
 
-### 9.1 Schematic and revision identifiers
+### **9.1 Schematic and Revision Identifiers**
 
 ![Released UE0139 schematic preview.](../assets/board-schematic.png){width=6.20in}
 
@@ -11,7 +11,7 @@ part specified in the circuit and the analog firmware profile. Record the PCB
 markings and the DDP hardware and firmware versions when comparing samples.
 [Released schematic PDF](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/blob/main/hardware/unit_sch_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.pdf).
 
-### 9.2 Characterization record
+### **9.2 Characterization Record**
 
 | Record | Capture for the tested configuration |
 |---|---|
@@ -24,7 +24,7 @@ markings and the DDP hardware and firmware versions when comparing samples.
 The assembled-module supply limits, full temperature range, transfer accuracy,
 noise floor and guaranteed acquisition timing require module-level validation.
 
-### 9.3 DDP frame examples
+### **9.3 DDP Frame Examples**
 
 The following table shows separate command and reply transactions, with the
 values expected from the referenced firmware profile. Variable sensor data
@@ -49,7 +49,7 @@ byte. Decode the payload only after validating the operation status and
 length. A scanner uses address acknowledgement alone, which establishes bus
 presence without verifying the device or profile.
 
-### 9.4 Acceptance record for each assembly
+### **9.4 Acceptance Record for Each Assembly**
 
 | Verification | Data to retain | Acceptance basis |
 |---|---|---|
@@ -67,7 +67,7 @@ include how long the test ran and the total number of attempted readings.
 A test with no observed failures is reported together with the test duration
 and operating conditions so it can be compared with future runs.
 
-### 9.5 Bench fault isolation
+### **9.5 Bench Fault Isolation**
 
 These checks help distinguish the signal path from an I2C or firmware
 configuration problem. Start with one board and change one condition

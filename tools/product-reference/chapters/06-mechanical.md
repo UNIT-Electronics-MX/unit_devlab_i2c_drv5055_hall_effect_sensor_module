@@ -1,4 +1,4 @@
-## 6 Mechanical Information {#mechanical-information}
+## **6 Mechanical Information** {#mechanical-information}
 
 ![UE0139 board dimensions.](../assets/board-dimensions.png){width=4.50in}
 
@@ -22,7 +22,7 @@ positions. Ferromagnetic fasteners or covers can alter the flux at U1. Test the
 board in its final enclosure with those parts installed.
 [UE0139 mechanical files](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/hardware/mechanics).
 
-### 6.1 Mounting and repeatable alignment
+### **6.1 Mounting and Repeatable Alignment**
 
 Mount with the active end accessible during verification. Use the package
 center and the sensor-facing PCB surface as repeatable references. A screw

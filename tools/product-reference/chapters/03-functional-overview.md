@@ -1,6 +1,6 @@
-## 3 Functional Overview {#functional-overview}
+## **3 Functional Overview** {#functional-overview}
 
-### 3.1 Signal path
+### **3.1 Functional Block Diagram**
 
 ```text
 Field along sensor axis
@@ -30,7 +30,7 @@ positive motion in the assembled product. With an identical magnet moving across
 the sensor face, a change in the angle of the field can change both the
 magnitude and the sign.
 
-### 3.2 Acquisition paths
+### **3.2 Operating Modes and Acquisition Paths**
 
 | Requirement | Board ADC over DDP | External ADC at J2 |
 |---|---|---|
@@ -51,7 +51,7 @@ voltage and approximate `code = 4095 × V_SIG / V_SYS`. Sample timing, offset,
 reference variation and quantization can produce a small difference even when
 both paths are working.
 
-### 3.3 DDP identity and transaction
+### **3.3 DDP Identity and Transaction**
 
 | Command | Code | Response | Use |
 |---|---:|---|---|
@@ -75,7 +75,7 @@ profiles report digital input capability and return one byte for `0x80`.
 Check the identity together with the announced analog capability to distinguish
 the UE0139 firmware profile expected by this guide.
 
-### 3.4 Interpreting voltage and codes
+### **3.4 Interpreting Voltage and Codes**
 
 For the sensor component in its linear region, the model is
 `V_SIG ≈ V_Q + S × B`, where `V_Q` is the zero-field output, `S` is the
@@ -102,7 +102,7 @@ measured baseline or a slope calibrated for the actual supply. Delay or reject
 the field conversion when the code is invalid or the sensor output has entered
 its limiting region.
 
-### 3.5 Calibration and application behavior
+### **3.5 Calibration and Application Behavior**
 
 1. Wire one module with a common ground and verify valid codes with the magnet
    away. Log several readings at rest to establish offset and noise.
@@ -126,7 +126,7 @@ an independently known offset. In rotating assemblies, the output follows the
 projected field component. Measure the response across the full rotation
 before mapping a code to a unique angle.
 
-### 3.6 Diagnostic patterns
+### **3.6 Diagnostic Patterns**
 
 | Observation | Likely boundary to isolate | Check |
 |---|---|---|
@@ -137,7 +137,7 @@ before mapping a code to a unique angle.
 | Address responds but DDP identity or data is inconsistent | Address collision or wrong device profile | Disconnect other targets, rediscover the module, and verify ID and analog capability. |
 | J2 and ADC disagree only during motion | Acquisition timing | Compare a fixed field first, then compare timestamps or trigger sampling consistently. |
 
-### 3.7 Field, distance and the sensing axis
+### **3.7 Field, Distance, and the Sensing Axis**
 
 The sensitive part of the Hall package samples the local field component
 normal to the PCB. Think of that component as `B_axis = B × cos(theta)`
@@ -160,7 +160,7 @@ The same magnet at a different distance can produce a similar reading to a
 different magnet in another orientation. A raw result therefore becomes a
 distance measurement only within a characterized fixture.
 
-### 3.8 Calibrated linear range
+### **3.8 Calibrated Linear Range**
 
 With two reference fields `B1` and `B2`, measure average valid codes
 `N1` and `N2` at the operating supply. Calculate the slope
@@ -190,7 +190,7 @@ limits. Use a change-of-slope check and compare J2 when setting an upper
 limit. Keep codes outside the characterized interval flagged as outside the
 calibrated range.
 
-### 3.9 Position lookup within a defined stroke
+### **3.9 Position Lookup Within a Defined Stroke**
 
 A position calibration can be performed without a known reference field.
 Place the mechanism at fixed distances measured independently of the sensor,
@@ -216,7 +216,7 @@ a ten-code change represents different travel on different intervals.
 For each calibration run, store the board and magnet identifiers, supply,
 axis convention and fixture version with the table.
 
-### 3.10 Magnetic threshold and hysteresis
+### **3.10 Magnetic Threshold and Hysteresis**
 
 To detect a nearby magnet in one direction, compare the valid code to
 an enter threshold above the baseline. Once detected, keep the state
@@ -247,7 +247,7 @@ roughly two sample intervals after the first crossing. Establish expected
 behavior for missing samples separately, such as holding the previous
 state for a defined timeout before signaling a sensor fault.
 
-### 3.11 Sample pacing and host filtering
+### **3.11 Sample Pacing and Host Filtering**
 
 The firmware's average covers four closely spaced conversions associated
 with a single request. A host filter works across requests and therefore
@@ -269,7 +269,7 @@ timestamp after completion and keep the invalid-sample count separate.
 A longer interval may represent host scheduling or a recovered transaction
 even when the successful sample itself is in range.
 
-### 3.12 Separate acquisition behavior from motion
+### **3.12 Separating Acquisition Behavior From Motion**
 
 Use a fixture with two repeatable stops to characterize the response time.
 First hold the magnet at each stop and capture the baseline and final
@@ -298,7 +298,7 @@ inside that interval from those two samples alone. A faster analog capture
 can show the transition within that window and help determine whether
 timing is limited by the physical motion, the sensor output or host polling.
 
-### 3.13 Compare normalized and voltage measurements
+### **3.13 Comparing Normalized and Voltage Measurements**
 
 For supply-variation tests, leave the magnet and fixture fixed. At each
 allowed operating point, measure VSYS and J2 voltage with the same
@@ -320,7 +320,7 @@ Use the ratio when comparing against the board ADC. Use the measured
 voltage and the external ADC reference when translating raw header
 measurements. Keep one unit convention throughout each calibration record.
 
-### 3.14 Translate measurement variation into a usable margin
+### **3.14 Translating Measurement Variation Into a Usable Margin**
 
 For a decision based on field or position, evaluate how far the stable
 states lie from the decision boundary after accounting for observed
@@ -369,3 +369,47 @@ field magnitude. When recording a measured value, include the supply,
 calibration used, calibrated interval and the reference field in the
 test procedure. That record makes it possible to compare a later board
 or firmware revision against the same input.
+
+### **3.15 Bench Verification**
+
+#### **3.15.1 Field Response Acceptance Check**
+
+Compare the paths in a controlled sequence with the I2C bridge closed. Use a fixture that holds the magnet at repeatable positions and keep the magnet stationary while sampling.
+
+| Step | Stimulus | Expected result |
+| --- | --- | --- |
+| 1 | Power the verified setup with no magnet nearby. | Device ID `0x0109` at `0x29` with the analog capability announced. |
+| 2 | Read the baseline. | J2 voltage near half the rail and a code near 2048. |
+| 3 | Bring one pole toward the sensor face. | J2 and the code move in the same direction from baseline. |
+| 4 | Reverse the pole at the same distance. | Both readings move to the opposite side of baseline. |
+| 5 | Step through the defined positions in both directions. | The response is monotonic in the calibrated region and does not clip. |
+| 6 | Power-cycle the module. | Address and baseline are preserved and the first valid sample is recovered. |
+
+If a check fails, make one change at a time. Use the fault isolation checks in Appendix 9.5 and keep the results in the acceptance record of Appendix 9.4.
+
+#### **3.15.2 Support Capture and Handoff**
+
+Report the magnetic condition and the actual I2C result for the same sample. Include timing information when the issue concerns missed thresholds or delayed detection.
+
+| Record | What to include |
+| --- | --- |
+| Module and host | UE0139 revision, host board, bus pins, and clock. |
+| Electrical path | Supply level, common ground, I2C bridge state, and J2 voltage. |
+| DDP path | Configured address, Device ID, capabilities, firmware version, raw code, and success status. |
+| Magnetic setup | Magnet type, pole facing the sensor, distance, angle, and fixture revision. |
+| Host policy | Poll interval, filtering, calibration, and threshold values. |
+
+Compare against Chapter 5 before changing the board or driver. Bus wiring, identity, and the analog field path can be verified independently.
+
+### **3.16 Position Repeatability Across Travel Directions**
+
+For position sensing, measure the same mechanical stops while approaching from both directions. Keep the supply, magnet orientation, and sample settings fixed. Log both settled readings and moving readings so a direction-dependent offset can be distinguished from acquisition delay.
+
+| Observation | Follow-Up Measurement |
+| --- | --- |
+| Opposite approaches settle at different readings | Inspect fixture play and check the actual magnet-to-sensor gap at the stop. |
+| Moving traces differ but settled readings agree | Repeat at a lower travel speed and compare sample timestamps with the position reference. |
+| Direct voltage agrees across runs but DDP codes shift | Repeat at each stop and compare the ADC path and the host's code conversion. |
+| Several end positions produce nearly the same reading | Limit the position lookup to the portion of the stroke that the fixture can resolve. |
+
+Use the largest observed difference between approaches when setting a position tolerance. If the tolerance is exceeded, capture the approach direction, physical stop position, direct voltage, and raw DDP code before changing the lookup table.

@@ -1,6 +1,6 @@
-## 2 Ratings and Specifications {#ratings-and-specifications}
+## **2 Ratings** {#ratings-and-specifications}
 
-### 2.1 Board integration conditions
+### **2.1 Board Integration Conditions**
 
 | Parameter | UE0139 integration detail |
 |---|---|
@@ -15,7 +15,7 @@ voltage from the whole setup, including the sensor, I2C host, any translator,
 and the voltage that reaches the external ADC at J2. The board's power and user
 indicators also contribute to module supply current.
 
-### 2.2 DRV5055A3 component characteristics
+### **2.2 DRV5055A3 Component Characteristics**
 
 | Characteristic | At 3.3 V | At 5 V |
 |---|---:|---:|
@@ -32,7 +32,7 @@ test conditions. Use those conditions when evaluating an assembly across
 temperature or near saturation. The raw header shares the driven sensor output
 with the ADC when the bridge is closed. Keep external loading small.
 
-### 2.3 PY32F003L24D6TR component characteristics
+### **2.3 PY32F003L24D6TR Controller Characteristics**
 
 | Characteristic | MCU component specification |
 |---|---|
@@ -42,7 +42,7 @@ with the ADC when the bridge is closed. Keep external loading small.
 | Analog input | 12-bit ADC. UE0139 uses PA2 / ADC channel 2. |
 | I2C peripheral | Standard-mode and Fast-mode. The firmware reference configures 400 kHz. |
 
-### 2.4 Firmware and host interface
+### **2.4 Digital Interface and Firmware Characteristics**
 
 | Parameter | Analog firmware profile |
 |---|---|
@@ -59,7 +59,7 @@ The Arduino host stack uses the Hall-effect driver with `DevLabDDP` and
 `DevLab_Interface`. MicroPython and other I2C hosts can implement the same wire
 transactions if their hardware and runtime expose a compatible I2C controller.
 
-### 2.5 Resolution and uncertainty
+### **2.5 Resolution and Uncertainty**
 
 Resolution is the change represented by one nominal ADC code. Accuracy depends
 on how closely the inferred field matches a known applied field. With the ADC
@@ -81,7 +81,7 @@ the temperature behavior described by Texas Instruments. Verify the assembled
 response with the chosen magnet material and fixture. When comparing samples,
 keep the number and spacing of conversions consistent.
 
-### 2.6 Bus and acquisition limits
+### **2.6 Bus and Acquisition Limits**
 
 The 20 kHz sensor bandwidth describes changes at the sensor output. A DDP read
 includes a command transfer, analog acquisition, a processing interval, a

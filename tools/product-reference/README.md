@@ -4,11 +4,11 @@ The DevLab I2C DRV5055 Hall Effect Sensor Module reference manual is
 maintained in [Markdown chapters](chapters/). [book.yml](book.yml) defines the
 chapter order and document metadata.
 
-- [Ratings and Specifications](chapters/02-ratings.md)
+- [Ratings](chapters/02-ratings.md)
 - [Functional Overview](chapters/03-functional-overview.md)
 - [Connectors and Pinouts](chapters/04-connectors-pinouts.md)
 - [Board Operation](chapters/05-board-operation.md)
-- [Technical References](chapters/08-references.md)
+- [Reference Documentation](chapters/08-references.md)
 
 ## Local build
 

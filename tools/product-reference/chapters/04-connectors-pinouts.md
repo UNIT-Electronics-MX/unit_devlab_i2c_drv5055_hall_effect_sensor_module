@@ -1,8 +1,8 @@
-## 4 Connectors and Pinouts {#connectors-and-pinouts}
+## **4 Connectors and Pinouts** {#connectors-and-pinouts}
 
 ![UE0139 topology with connector and jumper positions.](../assets/board-topology.png){width=5.40in}
 
-### 4.1 I2C J1, J3 and J4
+### **4.1 I2C Connectors J1, J3, and J4**
 
 The top view shows J1 fitted. J3 and J4 are positions on the bottom side.
 The three 1.0 mm, four-pin positions share the same power and I2C signals.
@@ -22,7 +22,7 @@ the finished harness, especially at 400 kHz or if using a level translator.
 The PA13/PA14 SWD route shares the SDA/SCL nets with the I2C pin route on the
 schematic. Disconnect or isolate the I2C host for SWD service.
 
-### 4.2 J2 raw sensor header
+### **4.2 J2 Raw Sensor Header**
 
 | Pin | Silkscreen | Schematic net | Function |
 |---:|---|---|---|
@@ -34,7 +34,7 @@ In the top view with J2 at the top and J1 at the bottom, the raw markings read
 `VCC / GND / SIG` from left to right. That visual ordering is pin 3, pin 2,
 pin 1. The raw contacts are spaced at 2.54 mm.
 
-### 4.3 ADC bridge and test points
+### **4.3 ADC Bridge and Test Points**
 
 JP1 is the solder bridge printed `I2C` near IC1. For DDP measurements, verify
 continuity of the bridge with power disconnected. J2 connects directly to the
@@ -48,7 +48,7 @@ sensor from PA2. The connector I2C lines remain wired.
 | TP4, TP5, TP6, TP7 | Serial debug connections labeled TX/RX in the schematic |
 | TP8, TP9 | VSYS and GND |
 
-### 4.4 Host wiring
+### **4.4 Host Wiring**
 
 ![UE0139 wiring to a 3.3 V I2C host.](../assets/board-connection.png){width=5.8in}
 
@@ -61,7 +61,7 @@ disconnected unless you also need to monitor that supply. If you power the
 board through J2 instead, avoid tying together independent supplies on the
 shared VSYS rail.
 
-### 4.5 Harness and shared supply
+### **4.5 Harness and Shared Supply**
 
 For a single host and one module, run the supply and ground in the same
 harness as SDA and SCL. If chaining through an additional board position,

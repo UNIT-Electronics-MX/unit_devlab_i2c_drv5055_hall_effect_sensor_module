@@ -1,6 +1,6 @@
-## 5 Board Operation {#board-operation}
+## **5 Board Operation** {#board-operation}
 
-### 5.1 First measurements
+### **5.1 First Measurements**
 
 1. With the system unpowered, confirm J1 polarity and connect ground, 3.3 V,
    SDA and SCL. For DDP acquisition, confirm JP1 continuity.
@@ -21,7 +21,7 @@ Use the first samples to check wiring and sign. Measure baseline variability
 and the required timing in the actual assembly before selecting a host polling
 rate, threshold or filter.
 
-### 5.2 Arduino integration
+### **5.2 Arduino Integration**
 
 Install the DevLab Hall Effect library and its `DevLabDDP` and
 `DevLab_Interface` dependencies. The included sketch selects the connector
@@ -46,7 +46,7 @@ output. Adapt the address in its constructor when connecting a configured board.
 The acquisition sketch and installation steps are available in the repository.
 [Arduino DDP example and software guide](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/software).
 
-### 5.3 MicroPython integration
+### **5.3 MicroPython Integration**
 
 Copy the repository's `devlab_ddp.py` to the host's `/lib/` directory, set the
 I2C bus and pins in `ddp_drv5055.py`, then run the script. It checks the device
@@ -55,7 +55,7 @@ board. Change the address in the script to match the target, especially when
 several Hall modules are attached.
 [MicroPython examples](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/software/examples/i2c/micropython).
 
-### 5.4 Multiple targets and recovery
+### **5.4 Multiple Targets and Recovery**
 
 With several modules of the same factory address, connect one at a time and use
 the verified DDP address setter to configure a free address. After configuration,
@@ -77,7 +77,7 @@ Report a failed sample separately in the host, retain its timestamp, and use a
 fresh reading when the bus recovers. The host can repeat identification if a
 module was reset or replaced.
 
-### 5.5 Commissioning workflow
+### **5.5 Commissioning Workflow**
 
 Run these checks on the intended supply and host, then repeat them with
 the mechanical fixture and final harness installed.
@@ -97,7 +97,7 @@ at first so the host can show stable samples at each endpoint. If either
 pole produces a flat response over part of the travel, start again at a
 larger gap to isolate saturation from a firmware or wiring problem.
 
-### 5.6 Address management and trace checks
+### **5.6 Address Management and Trace Checks**
 
 Use the stored address as part of the host's board configuration. A
 replacement board can arrive at the factory address even when the prior
@@ -126,7 +126,7 @@ For a capture at the factory address, an analyzer can show 7-bit address
 Use `0x29` in the Arduino or MicroPython API. Annotate the style of address
 display when sharing a trace.
 
-### 5.7 Raw-only and simultaneous acquisition
+### **5.7 Raw-Only and Simultaneous Acquisition**
 
 For raw-only bring-up, connect the regulator or the I2C harness supply to the
 module, then reference the host ADC to the same ground. On a host ADC set
@@ -153,7 +153,7 @@ by the acquisition windows and trigger times.
 These values illustrate the log fields. Set rates and acceptance limits
 from characterization of the specific host, fixture and module assembly.
 
-### 5.8 Read a sample in an Arduino application
+### **5.8 Reading a Sample in an Arduino Application**
 
 Once the Hall driver has verified the DDP identity and the application
 has checked the analog capability, the following read preserves the
@@ -185,7 +185,7 @@ the assembly under test. Consult the host board's Arduino configuration
 to locate its default `Wire` pins. Use `begin(sda, scl, clock)` with the
 appropriate Wire instance when the core supports configuring them.
 
-### 5.9 Recovery of host measurement state
+### **5.9 Recovering the Host Measurement State**
 
 After a bus problem, wait for the bus to become available and query the
 target again at its configured address. Verify protocol, device and
@@ -206,7 +206,7 @@ communication gap should restart or explicitly account for the gap.
 A state based on stale data should retain its last successful timestamp
 so callers can apply an application-specific timeout.
 
-### 5.10 Host board wiring and integration checks
+### **5.10 Host Board Wiring and Integration Checks**
 
 | Host or core | Bus used by the example | Pin selection |
 |---|---|---|

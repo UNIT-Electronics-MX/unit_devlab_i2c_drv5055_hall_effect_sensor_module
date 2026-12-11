@@ -1,4 +1,4 @@
-## 1 Board Description {#board-description}
+## **1 The Board** {#board-description}
 
 UE0139 measures the signed magnetic flux density along the sensitive axis of the
 DRV5055A3. The PY32F003 converts the sensor voltage to a 12-bit sample for I2C.
@@ -24,7 +24,7 @@ Use the top markings to identify the raw header before connecting a cable. The
 solder bridge marked `I2C` is in the analog route to PA2. Chapter 4 gives its
 relationship to the raw output and bus, as well as the connector numbering.
 
-### 1.1 Trace the board from input to output
+### **1.1 Board Topology: Input to Output**
 
 Start at the J2 end when examining a physical board. U1 is the
 three-terminal sensor next to that connector. The sensor output and ground
@@ -47,7 +47,7 @@ possible to have a powered sensor and a responsive bus with an interrupted
 signal path between them. The J2 measurement identifies which side of JP1
 to inspect.
 
-### 1.2 Board identification at service time
+### **1.2 Board Identification**
 
 Use the MPN and the DRV5055 marking to match the manual to the assembled
 product. During firmware replacement, also record the advertised DDP
