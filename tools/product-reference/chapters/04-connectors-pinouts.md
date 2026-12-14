@@ -6,7 +6,7 @@
 
 The top view shows J1 fitted. J3 and J4 are positions on the bottom side.
 The three 1.0 mm, four-pin positions share the same power and I2C signals.
-Use the silkscreen to confirm each orientation. J4 faces the opposite
+The silkscreen indicates connector orientation. J4 faces the opposite
 direction from J3 in the bottom topology.
 
 | Pin | Silkscreen | Schematic net | Connect to |
@@ -52,14 +52,9 @@ sensor from PA2. The connector I2C lines remain wired.
 
 ![UE0139 wiring to a 3.3 V I2C host.](../assets/board-connection.png){width=5.8in}
 
-Use pin 1 of J2 for a voltmeter or ADC input and pin 2 for its common
-ground. The cable wire colors in an assembly depend on the chosen harness.
-Determine connector pinout from the schematic and board labels.
+J2 pin 1 carries the analog signal and pin 2 provides the ground reference. Board labels identify the pins independently of harness color.
 
-When the board is powered at J1 and J2 is used for measurement, leave J2 VCC
-disconnected unless you also need to monitor that supply. If you power the
-board through J2 instead, avoid tying together independent supplies on the
-shared VSYS rail.
+With power supplied at J1, the J2 VCC contact serves only as a voltage monitoring point. Independent supplies must remain isolated from each other on the shared VSYS rail.
 
 ### **4.5 Harness and Shared Supply**
 

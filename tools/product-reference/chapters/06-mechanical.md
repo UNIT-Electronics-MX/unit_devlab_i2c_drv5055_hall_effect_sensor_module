@@ -8,7 +8,6 @@
 | Mounting hole H2 | Ø3.1 mm |
 | H2 center | 5 mm from a long edge, 10.8 mm from the I2C connector end |
 | Raw header contact pitch | 2.54 mm |
-| 3D models | STEP, IGES and Fusion 360 files for UE0139 V1.0.0 |
 
 Route the cable away from the active end near U1. Allow clearance for the
 populated I2C connector, the wire or probe used at J2, and the mounting hardware
@@ -20,16 +19,12 @@ For fixture design, position the magnet relative to U1. The mounting
 hole sets the fastener position. Verify the response at the closest, nominal and farthest specified
 positions. Ferromagnetic fasteners or covers can alter the flux at U1. Test the
 board in its final enclosure with those parts installed.
-[UE0139 mechanical files](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/tree/main/hardware/mechanics).
 
 ### **6.1 Mounting and Repeatable Alignment**
 
-Mount with the active end accessible during verification. Use the package
-center and the sensor-facing PCB surface as repeatable references. A screw
+The package center and sensor-facing PCB surface provide repeatable alignment references. A screw
 passing through H2 should hold the PCB without twisting the active end.
-Check its head and washer against the nearby components and copper before
-tightening. Measure the magnet-to-package clearance at both travel endpoints
-with the assembly in its final position.
+The screw head and washer require clearance from copper and nearby components. The closest travel endpoint determines the minimum gap between the magnet and the package.
 
 | Mechanical variable | Minimum validation |
 |---|---|

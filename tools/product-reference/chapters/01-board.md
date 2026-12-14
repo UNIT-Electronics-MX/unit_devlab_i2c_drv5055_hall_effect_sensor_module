@@ -20,13 +20,11 @@ or ADC.
 | R2 / R3 | 10 kΩ pull-ups on SCL and SDA to the board supply. |
 | TP1 to TP9 | Reset, I2C, serial and power access for board debug. |
 
-Use the top markings to identify the raw header before connecting a cable. The
-solder bridge marked `I2C` is in the analog route to PA2. Chapter 4 gives its
-relationship to the raw output and bus, as well as the connector numbering.
+The top markings identify the raw header. The I2C solder bridge connects the analog path to PA2. Chapter 4 gives the connector numbering.
 
 ### **1.1 Board Topology: Input to Output**
 
-Start at the J2 end when examining a physical board. U1 is the
+U1 is the
 three-terminal sensor next to that connector. The sensor output and ground
 are accessible at J2, so both rail and sensing voltage can be checked at
 that end while the controller communicates through J1. IC1 and JP1 are in
@@ -40,19 +38,8 @@ the middle of the PCB. J1 and the power indicator are at the other end.
 | I2C data | From J1/J3/J4 SDA to IC1 with a pull-up to VSYS | Observe SDA at the connector or TP2 during an I2C transaction. |
 | I2C clock | From J1/J3/J4 SCL to IC1 with a pull-up to VSYS | Observe SCL at the connector or TP3 and verify clock rate. |
 
-Record the raw signal and DDP responsiveness independently during
-troubleshooting. Power reaches the sensor and MCU through the same rail,
-while JP1 controls whether the sensor signal reaches the MCU. It is
-possible to have a powered sensor and a responsive bus with an interrupted
-signal path between them. The J2 measurement identifies which side of JP1
-to inspect.
+The sensor and controller share a supply rail. An open JP1 can leave both the J2 output and bus active while isolating PA2.
 
 ### **1.2 Board Identification**
 
-Use the MPN and the DRV5055 marking to match the manual to the assembled
-product. During firmware replacement, also record the advertised DDP
-hardware and firmware versions, analog capability and active address.
-The same address and ID can identify a different Hall firmware profile,
-so verify the completed analog transaction against a known test field
-after reprogramming. Use the schematic package and routing to verify
-the actual board if its markings differ from the illustrations.
+The MPN and DRV5055 package marking identify the assembly. The DDP identity, analog input capability and two-byte response distinguish the analog firmware profile.

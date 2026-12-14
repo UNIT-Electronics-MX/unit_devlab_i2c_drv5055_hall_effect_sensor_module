@@ -8,7 +8,6 @@
 | Initial bench supply | 3.3 V regulated with a compatible host and shared ground. Bring up one module first at 100 kHz. |
 | Bus levels | SDA and SCL pull up to the board rail through 10 kΩ resistors. Check the host's I/O levels before wiring, especially with a 5 V supply or other parallel pull-ups. |
 | Raw output | Single-ended, ground-referenced sensor voltage at J2. Use a high-impedance input with a range suitable for the sensor supply. |
-| Board electrical qualification | Complete-module supply range, current consumption, current available at the connectors, and temperature limits are unspecified. |
 
 The DRV5055 and PY32F003 have different supply limits. Choose the integration
 voltage from the whole setup, including the sensor, I2C host, any translator,

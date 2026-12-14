@@ -4,7 +4,7 @@
 
 ![Released UE0139 schematic preview.](../assets/board-schematic.png){width=6.20in}
 
-The source file name identifies UE0139 as V1.0.0. Its title block says DRV5013
+The UE0139 schematic title block identifies DRV5013
 and revision 2.0. The sensor symbol on the circuit specifies
 `DRV5055A3QDBZR`, and the board views are marked DRV5055. This manual uses the
 part specified in the circuit and the analog firmware profile. Record the PCB
@@ -42,7 +42,7 @@ is illustrative. LE means the least significant byte arrives first.
 | Read Hall sample | `80` | `BA 08` | Illustrative ADC code 2234 |
 | Read Hall sample on ADC failure | `80` | `FF FF` | ADC failure sentinel |
 
-Check the transaction envelope first. On a bus analyzer, each successful
+On a bus analyzer, each successful
 two-byte read is preceded by a successful one-byte command write. The host
 supplies the clocks for both reply bytes and ends the read after the second
 byte. Decode the payload only after validating the operation status and
@@ -61,8 +61,7 @@ presence without verifying the device or profile.
 | Bus expansion | Scan list, measured clock, valid sample intervals and any failures | Acceptance with final target count and harness |
 | Power cycle | Address, baseline and first valid sample after restart | Preserved configuration and valid sample recovery |
 
-Attach the mechanical fixture revision, firmware revision and data log to
-the record. If failure count or response timing is relevant to the design,
+The test record includes the fixture revision, firmware revision and acquisition log. If failure count or response timing is relevant to the design,
 include how long the test ran and the total number of attempted readings.
 A test with no observed failures is reported together with the test duration
 and operating conditions so it can be compared with future runs.

@@ -36,7 +36,7 @@ magnitude and the sign.
 |---|---|---|
 | Value delivered | 12-bit ratio to the board supply, encoded in two bytes | Voltage relative to J2 GND, sampled by the host |
 | When conversion occurs | The firmware samples PA2 when the host sends a read command | The host ADC or instrument controls acquisition |
-| Reference | MCU analog supply tied to the board rail | Host ADC reference. Capture rail voltage too if you need a normalized ratio. |
+| Reference | MCU analog supply tied to the board rail | Host ADC reference. A normalized ratio also requires the rail voltage. |
 | Wiring | Supply, ground, SDA and SCL | Ground and SIG. If also supplying the module at J2, coordinate the source with any connected bus supply. |
 | Error handling | Check I2C status, DDP identity, payload length and 12-bit range | Check wiring, input range, common ground, ADC calibration and voltage clipping |
 
@@ -58,11 +58,11 @@ both paths are working.
 | Red PWR1 | Check for power before scanning the bus. |
 | Orange USR_LED | Connected to PB5. The documented analog profile provides no LED control command. |
 
-Use the ADC result to check the magnetic response. Neither indicator establishes the field strength.
+The ADC value tracks the magnetic response. The indicators reflect supply and controller activity.
 
 ### **3.3 DDP Identity and Transaction**
 
-Start at 100 kHz and check the factory address `0x29` (7-bit) unless a different address was saved. Confirm both ID `0x0109` and the analog input capability before decoding Hall data.
+At 100 kHz the host queries the active 7-bit address (factory setting `0x29`). Device ID `0x0109` and the analog capability identify the expected response format.
 
 #### **3.3.1 DDP Functions**
 
@@ -86,12 +86,11 @@ between transactions for the Hall command. For commands `0x60` and `0x80`,
 ADC error sentinel. Treat either a failed transport or an invalid ADC code as
 a missing sample. A valid code of zero is distinct from both failures.
 
-The firmware repository also defines DRV5013 and DRV5032 profiles. Those
+The controller firmware also supports DRV5013 and DRV5032 profiles. Those
 profiles report digital input capability and return one byte for `0x80`.
-Check the identity together with the announced analog capability to distinguish
-the UE0139 firmware profile expected by this guide.
+The combination of Device ID and analog input capability identifies the UE0139 profile.
 
-Select the response length from the installed firmware profile. The DRV5055 analog build returns two little-endian bytes from `0x80` and `0x60`. Reject `0xFFFF` as an ADC failure before converting the sample to voltage. The documented DRV5013 and DRV5032 digital builds use `0x80` or `0x40` for one byte, with bit 0 set when a magnet is detected. The analog selector `0x60` is unavailable in those digital builds.
+The firmware profile determines the response length. The DRV5055 analog build returns two little-endian bytes from `0x80` and `0x60`. The host rejects the error code `0xFFFF` before voltage conversion. The documented DRV5013 and DRV5032 digital builds use `0x80` or `0x40` for one byte, with bit 0 set when a magnet is detected. Selector `0x60` belongs to the analog profile.
 
 ### **3.4 Interpreting Voltage and Codes**
 
@@ -171,9 +170,7 @@ of magnitude and direction. Verify the response over the intended motion.
 | Rotate around a nearby axis | The projected component can peak twice in magnitude during one turn | For angles with the same code, use a constrained arc or a second independent measurement. |
 | Move ferromagnetic hardware near the gap | The local field changes even if the magnet and board stay fixed | Repeat the endpoint and baseline measurements after final assembly. |
 
-Use a nonmagnetic support when first establishing the response. For a
-repeatable test, define the distance reference at the package face, mark
-one magnet pole, and define its travel direction relative to the top view.
+A nonmagnetic fixture holds the board at a fixed orientation. The package face defines the distance reference for a marked magnet pole.
 The same magnet at a different distance can produce a similar reading to a
 different magnet in another orientation. A raw result therefore becomes a
 distance measurement only within a characterized fixture.
@@ -211,9 +208,7 @@ calibrated range.
 ### **3.9 Position Lookup Within a Defined Stroke**
 
 A position calibration can be performed without a known reference field.
-Place the mechanism at fixed distances measured independently of the sensor,
-wait for mechanical settling, and log the median raw code at each stop.
-Walk through the stops in both directions to expose backlash in the fixture.
+The median ADC code at each fixed distance represents the settled response. Measurements in both directions reveal fixture backlash.
 
 | Position in travel | Illustrative median code | Use in lookup |
 |---|---:|---|
@@ -259,7 +254,7 @@ around a stable position does not repeatedly change the state. For
 mechanisms with mechanical rebound, record the elapsed time from the first
 crossing to the last crossing before choosing a hold interval.
 
-Use timestamps for time-qualified detection. Requiring three consecutive
+Timestamps establish the duration of a threshold crossing. Requiring three consecutive
 valid samples in a 100 ms polling loop introduces an additional delay of
 roughly two sample intervals after the first crossing. Establish expected
 behavior for missing samples separately, such as holding the previous
@@ -289,10 +284,7 @@ even when the successful sample itself is in range.
 
 ### **3.12 Separating Acquisition Behavior From Motion**
 
-Use a fixture with two repeatable stops to characterize the response time.
-First hold the magnet at each stop and capture the baseline and final
-values. Then move it between the stops at a repeatable speed while
-capturing an independent position or trigger signal. A contact switch,
+Two fixed stops establish the initial and final magnetic field readings. An independent position signal provides a time reference as the magnet moves between the stops at a repeatable speed. A contact switch,
 optical marker or position encoder can provide the trigger when mounted
 outside the sensitive magnetic gap.
 
@@ -334,17 +326,14 @@ ratio.
 | Only external ADC disagrees | Check channel scaling, gain or input loading, and whether the ADC uses the measured VSYS as its reference. |
 | Only module DDP code disagrees | Check PA2 continuity and the ADC range, and repeat with a static magnet and reduced bus traffic. |
 
-Use the ratio when comparing against the board ADC. Use the measured
-voltage and the external ADC reference when translating raw header
-measurements. Keep one unit convention throughout each calibration record.
+The normalized ratio permits comparison with the board ADC. Conversion of external measurements uses the actual ADC reference and input voltage.
 
 ### **3.14 Translating Measurement Variation Into a Usable Margin**
 
 For a decision based on field or position, evaluate how far the stable
 states lie from the decision boundary after accounting for observed
 variation. Use test data from each state at the mechanical extremes.
-Keep fixture variation separate from short-term noise because changes
-in magnet gap or supply can move the entire cluster of readings.
+Variation in magnet gap or supply voltage can shift the entire group of readings independently of short-term noise.
 
 For example, consider a fixture on a 3.3 V supply with an estimated slope of
 18.6 counts/mT in its working interval. Repeated stationary tests show
@@ -392,7 +381,7 @@ or firmware revision against the same input.
 
 #### **3.15.1 Field Response Acceptance Check**
 
-Compare the paths in a controlled sequence with the I2C bridge closed. Use a fixture that holds the magnet at repeatable positions and keep the magnet stationary while sampling.
+The comparison uses the same stimulus for both paths with the I2C bridge closed.
 
 | Step | Stimulus | Expected result |
 | --- | --- | --- |
@@ -401,13 +390,13 @@ Compare the paths in a controlled sequence with the I2C bridge closed. Use a fix
 | 3 | Bring one pole toward the sensor face. | J2 and the code move in the same direction from baseline. |
 | 4 | Reverse the pole at the same distance. | Both readings move to the opposite side of baseline. |
 | 5 | Step through the defined positions in both directions. | The response is monotonic in the calibrated region and does not clip. |
-| 6 | Power-cycle the module. | Address and baseline are preserved and the first valid sample is recovered. |
+| 6 | Power is restored after shutdown. | Address and baseline are preserved and the first valid sample is recovered. |
 
-If a check fails, make one change at a time. Use the fault isolation checks in Appendix 9.5 and keep the results in the acceptance record of Appendix 9.4.
+Separate checks of the supply, signal path and DDP identity help isolate a fault.
 
-#### **3.15.2 Support Capture and Handoff**
+#### **3.15.2 Diagnostic Measurements**
 
-Report the magnetic condition and the actual I2C result for the same sample. Include timing information when the issue concerns missed thresholds or delayed detection.
+The magnetic condition, timestamp and I2C result identify each sample in a timing comparison.
 
 | Record | What to include |
 | --- | --- |
@@ -417,7 +406,7 @@ Report the magnetic condition and the actual I2C result for the same sample. Inc
 | Magnetic setup | Magnet type, pole facing the sensor, distance, angle, and fixture revision. |
 | Host policy | Poll interval, filtering, calibration, and threshold values. |
 
-Compare against Chapter 5 before changing the board or driver. Bus wiring, identity, and the analog field path can be verified independently.
+Chapter 5 describes the expected response during normal operation.
 
 ### **3.16 Position Repeatability Across Travel Directions**
 
@@ -430,4 +419,4 @@ For position sensing, measure the same mechanical stops while approaching from b
 | Direct voltage agrees across runs but DDP codes shift | Repeat at each stop and compare the ADC path and the host's code conversion. |
 | Several end positions produce nearly the same reading | Limit the position lookup to the portion of the stroke that the fixture can resolve. |
 
-Use the largest observed difference between approaches when setting a position tolerance. If the tolerance is exceeded, capture the approach direction, physical stop position, direct voltage, and raw DDP code before changing the lookup table.
+The largest difference between approach directions contributes to the required position tolerance. The stop position, J2 voltage and DDP code distinguish mechanical variation from conversion error.
