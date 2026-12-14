@@ -35,8 +35,6 @@ The **DevLab I2C DRV5055 Hall Effect Sensor** (UE0139) measures magnetic flux de
 
 The analog output rests near half the supply with no applied field. The field component perpendicular to the sensor moves the output above or below that level. The DDP analog profile returns a 12-bit ADC code as two little-endian bytes.
 
-See the [functional overview](tools/product-reference/chapters/03-functional-overview.md) and [Product Reference source](tools/product-reference/README.md).
-
 ## Applications
 
 - Magnet position and proximity measurement.
