@@ -25,8 +25,8 @@ and a compatible host. Start with one board and 100 kHz. At J2, measure SIG
 relative to GND using a high-impedance input. The red LED indicates power and
 the orange indicator is wired to PB5.
 
-See [connector orientation and the wiring example](../tools/product-reference/chapters/04-connectors-pinouts.md).
-The [ratings chapter](../tools/product-reference/chapters/02-ratings.md)
+See [connector orientation and the wiring example](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/blob/main/tools/product-reference/chapters/04-connectors-pinouts.md).
+The [ratings chapter](https://github.com/UNIT-Electronics-MX/unit_devlab_i2c_drv5055_hall_effect_sensor_module/blob/main/tools/product-reference/chapters/02-ratings.md)
 lists sensor and MCU limits along with the board conditions available for integration.
 
 ## Drawings and models

@@ -12,8 +12,8 @@ Protocol (DDP) over I2C, and J2 exposes the direct analog voltage.
 
 ### Quick Setup
 
-[<img src="https://img.shields.io/badge/Product%20Wiki-blue?style=for-the-badge" alt="Product Wiki">](#)
-[<img src="https://img.shields.io/badge/Datasheet-green?style=for-the-badge" alt="Datasheet">](#)
+[<img src="https://img.shields.io/badge/Hardware-blue?style=for-the-badge" alt="Hardware guide">](hardware/README.md)
+[<img src="https://img.shields.io/badge/Product%20Reference-green?style=for-the-badge" alt="Product Reference PDF">](docs/hardware/unit_product_reference_v_1_0_0_ue0139_i2c_drv5055_ratiometric_linear_hall_effect_sensor.pdf)
 [<img src="https://img.shields.io/badge/Buy%20Now-orange?style=for-the-badge" alt="Buy Now">](https://uelectronics.com/)
 [<img src="https://img.shields.io/badge/Getting%20Started-purple?style=for-the-badge" alt="Getting Started">](software/)
 

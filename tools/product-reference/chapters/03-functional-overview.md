@@ -51,7 +51,20 @@ voltage and approximate `code = 4095 × V_SIG / V_SYS`. Sample timing, offset,
 reference variation and quantization can produce a small difference even when
 both paths are working.
 
+#### **3.2.1 Indicators**
+
+| Indicator | Interpretation |
+|---|---|
+| Red PWR1 | Check for power before scanning the bus. |
+| Orange USR_LED | Connected to PB5. The documented analog profile provides no LED control command. |
+
+Use the ADC result to check the magnetic response. Neither indicator establishes the field strength.
+
 ### **3.3 DDP Identity and Transaction**
+
+Start at 100 kHz and check the factory address `0x29` (7-bit) unless a different address was saved. Confirm both ID `0x0109` and the analog input capability before decoding Hall data.
+
+#### **3.3.1 DDP Functions**
 
 | Command | Code | Response | Use |
 |---|---:|---|---|
@@ -60,6 +73,9 @@ both paths are working.
 | GET_CAPABILITIES | `0x03` | 4 bytes, LE | Check `ANALOG_INPUT` before using the analog commands. |
 | GET_PROTOCOL | `0x04` | Major and minor bytes | Confirm DDP compatibility. |
 | GET_I2C_ADDR | `0x20` | 1 byte | Read the active 7-bit address. |
+| SET_I2C_ADDR | `0x21` | Staged acknowledgements | Request an address change using the sequence in Board Operation. |
+| SAVE_CONFIG | `0x22` | 1 status byte | Save configuration. Success returns `0x00`. |
+| GET_I2C_STATUS | `0x24` | 1 byte | Distinguish the default address (`0`) from a stored address (`1`). |
 | READ_ADC0 | `0x60` | 2 bytes, LE | Read PA2 as a raw ADC code. |
 | HALL_READ | `0x80` | 2 bytes, LE | Read the same PA2 conversion through the Hall-specific command. |
 

@@ -224,7 +224,7 @@ def scan_published_files():
     for root, dirs, names in os.walk(DOCS_HARDWARE_DIR):
         dirs.sort()
         for name in sorted(names):
-            if name.lower() == "schematics_icon.jpg":
+            if name.startswith(".") or name.lower() == "schematics_icon.jpg":
                 continue
             files.append(describe_file(Path(root) / name))
     return sorted(
