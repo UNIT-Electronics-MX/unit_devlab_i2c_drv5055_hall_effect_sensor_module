@@ -1,8 +1,8 @@
-# UE0139 Product Reference
+# DevLab I2C DRV5055 Hall Effect Sensor Product Reference Source
 
-The DevLab I2C DRV5055 Hall Effect Sensor Module reference manual is
-maintained in [Markdown chapters](chapters/). [book.yml](book.yml) defines the
-chapter order and document metadata.
+MPN **UE0139** · Product Reference
+
+[book.yml](book.yml) defines the order of the [Markdown chapters](chapters/). The [hardware guide](../../hardware/README.md) links the schematic and [board views](../../hardware/resources/). The manual uses figures derived from the UE0139 board files. See the [appendix](chapters/09-appendix.md) for the schematic revision note.
 
 - [Ratings](chapters/02-ratings.md)
 - [Functional Overview](chapters/03-functional-overview.md)
@@ -10,19 +10,23 @@ chapter order and document metadata.
 - [Board Operation](chapters/05-board-operation.md)
 - [Reference Documentation](chapters/08-references.md)
 
-## Local build
+## Build
 
-Install Pandoc and WeasyPrint, Google Chrome or Chromium. Run from the
-repository root:
+Run from the repository root with Pandoc and WeasyPrint or a supported Chrome/Chromium installation.
 
-```sh
-./tools/product-reference/build.sh /tmp/ue0139-product-reference
+```bash
+bash tools/product-reference/build.sh
 ```
 
-The build exports Markdown, HTML, DOCX and PDF. GitHub Actions publishes the
-PDF and DOCX with the released board files under `docs/hardware/`.
+The builder writes Markdown, DOCX, HTML and PDF to `build/product-reference/` by default. Pass an output directory as the first argument to change the location. GitHub Actions publishes the PDF and DOCX alongside the hardware downloads.
 
-The source board views, topology and dimensions are in [hardware
-resources](../../hardware/resources/). The assets in this directory are sized
-for the manual and are derived from the same UE0139 sources. See [the
-appendix](chapters/09-appendix.md) for the source schematic revision note.
+## Figure Sizes
+
+Use chapter image widths of up to 4.25 in for board views, 6.2 in for technical
+drawings, 5.4 in for pinouts, 6 in for diagrams, 5.8 in for connection guides
+and 2.6 in for software screenshots. Preserve the original aspect ratio.
+
+## Chapter Pagination
+
+Let subsections flow across pages. Reserve explicit breaks for chapters and
+figures that require a full page.

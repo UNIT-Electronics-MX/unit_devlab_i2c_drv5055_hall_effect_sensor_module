@@ -1,4 +1,6 @@
-# UE0139 Examples
+# DevLab I2C DRV5055 Hall Effect Sensor Examples
+
+## Available Examples
 
 | Example | Host | Output |
 |---|---|---|
@@ -6,6 +8,8 @@
 | [Hall DDP sample](i2c/micropython/ddp_drv5055.py) | MicroPython | 12-bit samples from the module over I2C |
 | [I2C scanner](i2c/cpp_examples/i2c_scanner/i2c_scanner.ino), [MicroPython scanner](i2c/micropython/i2c_scan.py) | Arduino or MicroPython | Addresses that acknowledge |
 | [Raw voltage](adc/cpp_examples/hall_sensor/hall_sensor.ino), [MicroPython raw voltage](adc/micropython/hall_sensor.py) | Arduino or MicroPython | Host ADC counts from J2 SIG |
+
+## Running the Examples
 
 For DDP, wire the host to J1, verify JP1 continuity and start at 100 kHz with
 the factory address `0x29`. For direct analog acquisition, power the module
